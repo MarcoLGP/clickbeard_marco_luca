@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: clickbeard_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: clickbeard
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./clickbeard-backend
+      dockerfile: Dockerfile
+    container_name: clickbeard_backend
+    ports:
+      - "3333:3333"
+    environment:
+      - DATABASE_URL=postgresql://postgres:password@db:5432/clickbeard?schema=public
+      - JWT_SECRET=super_secret_jwt_key_clickbeard
+      - PORT=3333
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./clickbeard-web
+      dockerfile: Dockerfile
+    container_name: clickbeard_web
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
