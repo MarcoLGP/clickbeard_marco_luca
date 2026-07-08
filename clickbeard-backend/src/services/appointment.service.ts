@@ -81,6 +81,18 @@ export class AppointmentService {
     });
   }
 
+  async getBarberSlots(barberId: number, date: string): Promise<string[]> {
+    const appointments = await prisma.appointment.findMany({
+      where: {
+        barberId,
+        date,
+        status: 'CONFIRMED'
+      },
+      select: { time: true }
+    });
+    return appointments.map(a => a.time);
+  }
+
   async cancel(appointmentId: number, clientId: number, isAdmin: boolean) {
     const appointment = await prisma.appointment.findUnique({
       where: { id: appointmentId }

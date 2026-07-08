@@ -79,6 +79,33 @@ describe('AppointmentService', () => {
     });
   });
 
+  describe('getBarberSlots', () => {
+    it('returns occupied time slots for a barber on a given date', async () => {
+      mockPrisma.appointment.findMany.mockResolvedValue([
+        { time: '10:00' },
+        { time: '14:30' },
+      ] as any);
+
+      const result = await appointmentService.getBarberSlots(1, '2026-07-10');
+
+      expect(result).toEqual(['10:00', '14:30']);
+      expect(mockPrisma.appointment.findMany).toHaveBeenCalledWith(
+        expect.objectContaining({
+          where: { barberId: 1, date: '2026-07-10', status: 'CONFIRMED' },
+          select: { time: true }
+        })
+      );
+    });
+
+    it('returns empty array when barber has no appointments', async () => {
+      mockPrisma.appointment.findMany.mockResolvedValue([]);
+
+      const result = await appointmentService.getBarberSlots(1, '2026-07-10');
+
+      expect(result).toEqual([]);
+    });
+  });
+
   describe('cancel', () => {
     it('cancels own appointment within allowed window', async () => {
       const futureDate = new Date();
@@ -124,6 +151,20 @@ describe('AppointmentService', () => {
 
       await expect(appointmentService.cancel(1, 1, false))
         .rejects.toThrow('Appointment is already cancelled');
+    });
+
+    it('throws when trying to cancel less than 2 hours before appointment', async () => {
+      const nearFutureDate = new Date();
+      nearFutureDate.setHours(nearFutureDate.getHours() + 1); // Apenas 1 hora de antecedência
+      const futureStr = nearFutureDate.toISOString().split('T')[0];
+      const futureTime = `${String(nearFutureDate.getHours()).padStart(2, '0')}:${String(nearFutureDate.getMinutes()).padStart(2, '0')}`;
+
+      mockPrisma.appointment.findUnique.mockResolvedValue({
+        ...mockAppointment, date: futureStr, time: futureTime, status: 'CONFIRMED'
+      } as any);
+
+      await expect(appointmentService.cancel(1, 1, false))
+        .rejects.toThrow('Appointments can only be cancelled up to 2 hours in advance');
     });
   });
 });

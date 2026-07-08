@@ -31,6 +31,21 @@ export class AppointmentController {
     }
   }
 
+  async getBarberSlots(req: AuthRequest, res: Response, next: NextFunction) {
+    try {
+      const barberId = Number(req.params.barberId);
+      const date = req.query.date as string;
+      if (!barberId || !date) {
+        res.status(400).json({ message: 'barberId and date are required' });
+        return;
+      }
+      const slots = await appointmentService.getBarberSlots(barberId, date);
+      res.json(slots);
+    } catch (err) {
+      next(err);
+    }
+  }
+
   async cancel(req: AuthRequest, res: Response, next: NextFunction) {
     try {
       const { id } = req.params;

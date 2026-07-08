@@ -1,12 +1,16 @@
 import { useState, useEffect } from 'react';
 import { useToast } from '../contexts/ToastContext';
+import { useConfirm } from '../contexts/ConfirmContext';
 import { listBarbers, createBarber, deleteBarber } from '../services/barbers';
 import type { Barber } from '../services/barbers';
 import { listSpecialties } from '../services/specialties';
 import type { Specialty } from '../services/specialties';
+import styles from './AdminBarbers.module.css';
+import sharedStyles from '../styles/shared.module.css';
 
 export default function AdminBarbers() {
   const { toast } = useToast();
+  const { confirm } = useConfirm();
   const [barbers, setBarbers] = useState<Barber[]>([]);
   const [specialties, setSpecialties] = useState<Specialty[]>([]);
   const [showModal, setShowModal] = useState(false);
@@ -14,11 +18,14 @@ export default function AdminBarbers() {
   const [age, setAge] = useState('');
   const [hiredAt, setHiredAt] = useState('');
   const [selectedSpecs, setSelectedSpecs] = useState<number[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    listBarbers().then(setBarbers).catch(() => {});
-    listSpecialties().then(setSpecialties).catch(() => {});
+    Promise.all([
+      listBarbers().then(setBarbers).catch(() => {}),
+      listSpecialties().then(setSpecialties).catch(() => {})
+    ]).finally(() => setLoading(false));
   }, []);
 
   function toggleSpec(id: number) {
@@ -31,7 +38,7 @@ export default function AdminBarbers() {
     e.preventDefault();
     if (!name || !age || !hiredAt) { toast('Preencha todos os campos.', 'warn'); return; }
     if (selectedSpecs.length === 0) { toast('Selecione ao menos uma especialidade.', 'warn'); return; }
-    setLoading(true);
+    setSubmitting(true);
     try {
       const barber = await createBarber({
         name,
@@ -49,12 +56,20 @@ export default function AdminBarbers() {
     } catch (err: any) {
       toast(err?.response?.data?.message || 'Erro ao adicionar.', 'err');
     } finally {
-      setLoading(false);
+      setSubmitting(false);
     }
   }
 
   async function handleDelete(id: number, name: string) {
-    if (!confirm(`Excluir ${name}?`)) return;
+    const isConfirmed = await confirm({
+      title: 'Excluir Barbeiro',
+      message: `Deseja realmente excluir ${name}?`,
+      type: 'danger',
+      confirmText: 'Excluir'
+    });
+
+    if (!isConfirmed) return;
+
     try {
       await deleteBarber(id);
       setBarbers(prev => prev.filter(b => b.id !== id));
@@ -65,53 +80,56 @@ export default function AdminBarbers() {
   }
 
   return (
-    <div className="page active" style={{ animation: 'fadeUp .35s ease' }}>
-      <div className="sec-head" style={{ marginBottom: 24 }}>
-        <div className="sec-row" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
+    <div className={styles.page}>
+      <div className={styles.secHead}>
+        <div className={styles.secRow}>
           <div>
-            <div style={{ fontFamily: 'var(--font-serif)', fontSize: '1.6rem', fontWeight: 600, color: 'var(--text-primary)' }}>
-              Barbeiros
-            </div>
-            <div style={{ fontSize: '.85rem', color: 'var(--text-muted)', marginTop: 2 }}>Equipe da barbearia</div>
+            <div className={styles.secTitle}>Barbeiros</div>
+            <div className={styles.secSub}>Equipe da barbearia</div>
           </div>
-          <button className="btn btn-gold btn-sm" onClick={() => setShowModal(true)}>
+          <button className={`${sharedStyles.btn} ${sharedStyles.btnGold} ${sharedStyles.btnSm}`} onClick={() => setShowModal(true)}>
             <i className="fa-solid fa-plus"></i> Novo Barbeiro
           </button>
         </div>
       </div>
 
-      <div className="adm-barb-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 12 }}>
-        {barbers.map(b => {
+      <div className={styles.grid}>
+        {loading ? (
+          Array.from({ length: 4 }).map((_, i) => (
+             <div key={i} className={styles.card}>
+                <div className={styles.cardTop}>
+                   <div className={styles.skeleton} style={{ width: 44, height: 44, borderRadius: '50%' }} />
+                   <div>
+                      <div className={styles.skeleton} style={{ width: 100, height: 16, marginBottom: 6 }} />
+                      <div className={styles.skeleton} style={{ width: 140, height: 12 }} />
+                   </div>
+                </div>
+                <div className={styles.skeleton} style={{ width: '100%', height: 24, borderRadius: 12, marginBottom: 12 }} />
+                <div className={styles.skeleton} style={{ width: 80, height: 14 }} />
+             </div>
+          ))
+        ) : barbers.map(b => {
           const initials = b.name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
           const apptCount = b._count?.appointments || 0;
           return (
-            <div key={b.id} className="adm-barb" style={{
-              background: 'var(--bg-surface)', border: '1px solid var(--border-color)',
-              borderRadius: 8, padding: 20, transition: '.15s'
-            }}>
-              <div className="adm-barb-top" style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
-                <div style={{
-                  width: 44, height: 44, borderRadius: '50%', flexShrink: 0,
-                  background: 'linear-gradient(135deg, var(--caramel), var(--honey))',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  fontSize: '.85rem', fontWeight: 700, color: 'var(--noir)'
-                }}>{initials}</div>
+            <div key={b.id} className={styles.card}>
+              <div className={styles.cardTop}>
+                <div className={styles.avatar}>{initials}</div>
                 <div>
-                  <div style={{ fontSize: '.92rem', fontWeight: 600 }}>{b.name}</div>
-                  <div style={{ fontSize: '.75rem', color: 'var(--text-muted)' }}>
+                  <div className={styles.name}>{b.name}</div>
+                  <div className={styles.info}>
                     {b.age} anos · Desde {new Date(b.hiredAt).getFullYear()}
                   </div>
                 </div>
               </div>
-              <div className="adm-barb-tags" style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginBottom: 12 }}>
+              <div className={styles.tags}>
                 {b.specialties.map(sp => (
-                  <span key={sp.id} className="tag tag-gold">{sp.name}</span>
+                  <span key={sp.id} className={`${sharedStyles.tag} ${sharedStyles.tagGold}`}>{sp.name}</span>
                 ))}
               </div>
-              <div className="adm-barb-foot" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <span style={{ fontSize: '.75rem', color: 'var(--text-muted)' }}>{apptCount} agendamento(s)</span>
-                <button className="btn btn-icon btn-outline" onClick={() => handleDelete(b.id, b.name)}
-                  style={{ width: 28, height: 28, fontSize: '.7rem', color: 'var(--rust)', borderColor: 'rgba(196,92,58,.25)' }}>
+              <div className={styles.foot}>
+                <span className={styles.count}>{apptCount} agendamento(s)</span>
+                <button className={`${sharedStyles.btn} ${sharedStyles.btnOutline} ${styles.delBtn}`} onClick={() => handleDelete(b.id, b.name)}>
                   <i className="fa-solid fa-trash"></i>
                 </button>
               </div>
@@ -120,60 +138,55 @@ export default function AdminBarbers() {
         })}
       </div>
 
-      {/* Modal */}
-      <div className={`overlay${showModal ? ' open' : ''}`}
-        style={{ display: showModal ? 'flex' : 'none' }}>
-        <div className="modal">
-          <div className="modal-head">
-            <div className="modal-title">Novo Barbeiro</div>
-            <button className="modal-x" onClick={() => setShowModal(false)}>
-              <i className="fa-solid fa-xmark"></i>
-            </button>
-          </div>
-          <form onSubmit={handleSubmit}>
-            <div className="field"><label>Nome</label><input type="text" value={name} onChange={e => setName(e.target.value)} placeholder="Nome do barbeiro" required /></div>
-            <div className="field"><label>Idade</label><input type="number" value={age} onChange={e => setAge(e.target.value)} placeholder="Ex: 28" required min="18" max="70" /></div>
-            <div className="field"><label>Contratação</label><input type="date" value={hiredAt} onChange={e => setHiredAt(e.target.value)} required /></div>
-            <div className="field">
-              <label>Especialidades</label>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
-                {specialties.map(s => (
-                  <div key={s.id} onClick={() => toggleSpec(s.id)}
-                    style={{
-                      display: 'flex', alignItems: 'center', gap: 8, padding: '9px 10px',
-                      background: selectedSpecs.includes(s.id) ? 'rgba(201,168,76,.05)' : 'var(--table-row-hover)',
-                      border: `1px solid ${selectedSpecs.includes(s.id) ? 'rgba(201,168,76,.3)' : 'var(--border-color)'}`,
-                      borderRadius: 5, cursor: 'pointer', fontSize: '.8rem',
-                      color: selectedSpecs.includes(s.id) ? 'var(--gold)' : 'var(--text-secondary)',
-                      transition: '.15s'
-                    }}>
-                    <div style={{
-                      width: 16, height: 16, border: '1.5px solid var(--smoke)', borderRadius: 3,
-                      display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '.6rem', flexShrink: 0,
-                      background: selectedSpecs.includes(s.id) ? 'var(--gold)' : 'transparent',
-                      borderColor: selectedSpecs.includes(s.id) ? 'var(--gold)' : 'var(--smoke)',
-                      color: selectedSpecs.includes(s.id) ? 'var(--noir)' : 'transparent'
-                    }}><i className="fa-solid fa-check"></i></div>
-                    <span>{s.name}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="modal-foot">
-              <button type="button" className="btn btn-outline btn-sm" onClick={() => setShowModal(false)}>Cancelar</button>
-              <button type="submit" className="btn btn-gold btn-sm" disabled={loading}>
-                {loading ? <i className="fa-solid fa-spinner fa-spin"></i> : <i className="fa-solid fa-plus"></i>}
-                Adicionar
+      {showModal && (
+        <div className={styles.overlay} onClick={() => setShowModal(false)}>
+          <div className={styles.modal} onClick={e => e.stopPropagation()}>
+            <div className={styles.modalHead}>
+              <div className={styles.modalTitle}>Novo Barbeiro</div>
+              <button className={styles.modalX} onClick={() => setShowModal(false)}>
+                <i className="fa-solid fa-xmark"></i>
               </button>
             </div>
-          </form>
+            <form onSubmit={handleSubmit}>
+              <div className={styles.modalBody}>
+                <div className={sharedStyles.field}>
+                  <label>Nome</label>
+                  <input type="text" value={name} onChange={e => setName(e.target.value)} placeholder="Nome do barbeiro" required />
+                </div>
+                <div className={sharedStyles.field}>
+                  <label>Idade</label>
+                  <input type="number" value={age} onChange={e => setAge(e.target.value)} placeholder="Ex: 28" required min="18" max="70" />
+                </div>
+                <div className={sharedStyles.field}>
+                  <label>Contratação</label>
+                  <input type="date" value={hiredAt} onChange={e => setHiredAt(e.target.value)} required />
+                </div>
+                <div className={sharedStyles.field}>
+                  <label>Especialidades</label>
+                  <div className={styles.specGrid}>
+                    {specialties.map(s => {
+                      const isOn = selectedSpecs.includes(s.id);
+                      return (
+                        <div key={s.id} onClick={() => toggleSpec(s.id)} className={`${styles.specItem} ${isOn ? styles.specItemOn : styles.specItemOff}`}>
+                          <div className={`${styles.chk} ${isOn ? styles.chkOn : styles.chkOff}`}><i className="fa-solid fa-check"></i></div>
+                          <span>{s.name}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+              <div className={styles.modalFoot}>
+                <button type="button" className={`${sharedStyles.btn} ${sharedStyles.btnOutline} ${sharedStyles.btnSm}`} onClick={() => setShowModal(false)}>Cancelar</button>
+                <button type="submit" className={`${sharedStyles.btn} ${sharedStyles.btnGold} ${sharedStyles.btnSm}`} disabled={submitting}>
+                  {submitting ? <i className="fa-solid fa-spinner fa-spin"></i> : <i className="fa-solid fa-plus"></i>}
+                  Adicionar
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
-      </div>
-
-      <style>{`
-        @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        .adm-barb:hover { border-color: var(--smoke) !important; }
-      `}</style>
+      )}
     </div>
   );
 }

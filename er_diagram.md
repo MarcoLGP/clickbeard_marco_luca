@@ -10,6 +10,14 @@ erDiagram
         datetime updatedAt
     }
 
+    RefreshToken {
+        string id PK
+        string token
+        int userId FK
+        datetime expiresAt
+        datetime createdAt
+    }
+
     Barber {
         int id PK
         string name
@@ -43,9 +51,9 @@ erDiagram
         datetime updatedAt
     }
 
-    User ||--o{ Appointment : "makes"
-    Barber ||--o{ Appointment : "has"
-    Specialty ||--o{ Appointment : "is for"
-    Barber ||--o{ BarberSpecialty : "has"
-    Specialty ||--o{ BarberSpecialty : "belongs to"
+    User ||--o{ Appointment : "faz"
+    User ||--o{ RefreshToken : "possui"
+    Barber ||--o{ Appointment : "atende"
+    Specialty ||--o{ Appointment : "é para"
+    Barber }o--o{ Specialty : "oferece"
 ```

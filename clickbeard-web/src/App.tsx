@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { ToastProvider } from './contexts/ToastContext';
+import { ConfirmProvider } from './contexts/ConfirmContext';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Layout from './components/Layout';
@@ -12,8 +13,8 @@ import AdminDashboard from './pages/AdminDashboard';
 import AdminAppointments from './pages/AdminAppointments';
 import AdminBarbers from './pages/AdminBarbers';
 import AdminSpecialties from './pages/AdminSpecialties';
-import './styles/global.css';
-
+import './styles/variables.css';
+import './styles/reset.css';
 function PrivateRoute({ children, adminOnly }: { children: React.ReactNode; adminOnly?: boolean }) {
   const { user } = useAuth();
 
@@ -54,9 +55,11 @@ export default function App() {
     <BrowserRouter>
       <ThemeProvider>
         <ToastProvider>
-          <AuthProvider>
-            <AppRoutes />
-          </AuthProvider>
+          <ConfirmProvider>
+            <AuthProvider>
+              <AppRoutes />
+            </AuthProvider>
+          </ConfirmProvider>
         </ToastProvider>
       </ThemeProvider>
     </BrowserRouter>

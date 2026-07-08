@@ -1,75 +1,47 @@
-# React + TypeScript + Vite
+# ClickBeard - Frontend (Web)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Este diretório contém o código-fonte da interface de usuário (SPA) do sistema de agendamento ClickBeard.
 
-Currently, two official plugins are available:
+## Tecnologias Utilizadas
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **React.js** com **TypeScript** para construção de interfaces componentizadas e tipadas.
+- **Vite** para o ambiente de desenvolvimento acelerado e bundling.
+- **Vanilla CSS (CSS Modules)** para estilização isolada e segura de cada componente, mantendo o escopo restrito e evitando colisões de classes.
+- **React Router Dom** para gerenciamento de rotas e navegação.
+- **Context API** para gerenciamento de estado global (Temas, Autenticação, Notificações, Modais).
 
-## React Compiler
+## Configuração Local (Sem Docker)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Caso deseje operar o frontend de forma isolada, sem o uso do orquestrador Docker, siga o passo a passo:
 
-## Expanding the ESLint configuration
+1. Certifique-se de que o Backend (API) esteja em execução localmente.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+2. Instale as dependências:
+   ```bash
+   npm install
+   ```
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+3. Configure o arquivo de variáveis de ambiente (`.env`), caso necessário, apontando a URL base da API. A aplicação, por padrão, está configurada para resolver chamadas locais direcionadas à API (ex: `http://localhost:3333/api`).
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+4. Inicie o servidor de desenvolvimento:
+   ```bash
+   npm run dev
+   ```
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+O Vite iniciará o projeto, comumente disponível na porta 5173 (`http://localhost:5173`).
 
+## Estrutura do Projeto
+
+A arquitetura do frontend prioriza a separação de responsabilidades:
+- `/src/components`: Componentes reutilizáveis (Botões, Modais, Toasts, Inputs).
+- `/src/contexts`: Provedores de estado global (Tema, Usuário logado).
+- `/src/pages`: Componentes de páginas que compõem as rotas do React Router.
+- `/src/styles`: Arquivos globais de CSS, padronização de variáveis e reset.
+
+## Build para Produção
+
+Para gerar a versão otimizada da aplicação, voltada para deploy em servidores estáticos ou containers Nginx:
+```bash
+npm run build
 ```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+Os artefatos compilados, minificados e prontos para produção serão alocados na pasta `dist/`.

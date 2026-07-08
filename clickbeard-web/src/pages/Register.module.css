@@ -1,0 +1,88 @@
+.screen { display: none; height: 100vh; width: 100%; align-items: center; justify-content: center; background: var(--bg-main); animation: fadeIn 0.4s ease-out; }
+.screen.active { display: flex; }
+
+.registerCard {
+  width: 100%;
+  max-width: 440px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  box-shadow: var(--shadow-elevated);
+}
+
+.loginHeading {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.loginSub {
+  font-size: .95rem;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.passwordStrength {
+  height: 4px;
+  background: var(--input-bg);
+  border-radius: 2px;
+  margin-top: 8px;
+  overflow: hidden;
+  display: flex;
+}
+
+.strengthBar {
+  height: 100%;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.strengthText {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+  text-align: right;
+}
+
+.loginFooter {
+  text-align: center;
+  margin-top: 24px;
+  font-size: .85rem;
+  color: var(--text-secondary);
+}
+
+.loginFooter a {
+  color: var(--gold);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.loginFooter a:hover {
+  text-decoration: underline;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 480px) {
+  .registerCard {
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 28px 16px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  
+  .loginHeading {
+    font-size: 1.5rem;
+  }
+}

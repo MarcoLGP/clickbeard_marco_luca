@@ -1,0 +1,99 @@
+.screen { display: none; height: 100vh; width: 100%; flex-direction: row; align-items: stretch; animation: fadeIn 0.4s ease-out; }
+.screen.active { display: flex; }
+
+.loginLeft {
+  flex: 1;
+  background: linear-gradient(135deg, var(--noir) 0%, var(--charcoal) 100%);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loginBrand {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 40px;
+}
+
+.loginBrand img {
+  width: 140px;
+  margin-bottom: 24px;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5));
+}
+
+.loginTagline {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  color: var(--text-primary);
+  max-width: 320px;
+  margin: 0 auto;
+  line-height: 1.4;
+  opacity: 0.9;
+}
+
+.loginTagline em {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.loginRight {
+  flex: 1;
+  max-width: 540px;
+  background: var(--bg-surface);
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+  box-shadow: -20px 0 40px rgba(0,0,0,0.2);
+}
+
+.loginHeading {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.loginSub {
+  font-size: .95rem;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+}
+
+.loginFooter {
+  text-align: center;
+  margin-top: 32px;
+  font-size: .85rem;
+  color: var(--text-secondary);
+}
+
+.loginFooter a {
+  color: var(--gold);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.loginFooter a:hover {
+  text-decoration: underline;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 900px) {
+  .loginLeft { display: none; }
+  .loginRight { max-width: 100%; padding: 40px 24px; }
+}
+
+@media (max-width: 480px) {
+  .loginRight { padding: 32px 16px; }
+  .loginHeading { font-size: 1.8rem; }
+}

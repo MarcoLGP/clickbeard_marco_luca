@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useCallback } from 'react';
 import type { ReactNode } from 'react';
+import styles from './ToastContext.module.css';
 
 type ToastType = 'ok' | 'err' | 'warn' | 'info';
 
@@ -40,13 +41,16 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={{ toast: addToast }}>
       {children}
-      <div id="toasts">
-        {toasts.map(t => (
-          <div key={t.id} className={`toast t-${t.type}${(t as any).removing ? ' out' : ''}`}>
-            <i className={`fa-solid ${icons[t.type]}`}></i>
-            <span>{t.message}</span>
-          </div>
-        ))}
+      <div id={styles.toasts}>
+        {toasts.map(t => {
+          const typeClass = t.type === 'ok' ? styles.toastOk : t.type === 'err' ? styles.toastErr : t.type === 'warn' ? styles.toastWarn : styles.toastInfo;
+          return (
+            <div key={t.id} className={`${styles.toast} ${typeClass} ${(t as any).removing ? styles.toastOut : ''}`}>
+              <i className={`fa-solid ${icons[t.type]}`}></i>
+              <span>{t.message}</span>
+            </div>
+          );
+        })}
       </div>
     </ToastContext.Provider>
   );

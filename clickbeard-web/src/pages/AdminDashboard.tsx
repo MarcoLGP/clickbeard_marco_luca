@@ -3,6 +3,7 @@ import { listAppointments } from '../services/appointments';
 import type { Appointment } from '../services/appointments';
 import { listBarbers } from '../services/barbers';
 import type { Barber } from '../services/barbers';
+import styles from './AdminDashboard.module.css';
 
 const MONTHS = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
 
@@ -14,10 +15,13 @@ function formatDate(dateStr: string) {
 export default function AdminDashboard() {
   const [appointments, setAppointments] = useState<Appointment[]>([]);
   const [barbers, setBarbers] = useState<Barber[]>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    listAppointments().then(setAppointments).catch(() => {});
-    listBarbers().then(setBarbers).catch(() => {});
+    Promise.all([
+      listAppointments().then(setAppointments).catch(() => {}),
+      listBarbers().then(setBarbers).catch(() => {})
+    ]).finally(() => setLoading(false));
   }, []);
 
   const today = new Date().toISOString().split('T')[0];
@@ -30,131 +34,125 @@ export default function AdminDashboard() {
   const upSorted = [...futureAppts].sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time)).slice(0, 5);
 
   return (
-    <div className="page active" style={{ animation: 'fadeUp .35s ease' }}>
-      <div className="hero" style={{
-        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-        background: 'var(--bg-surface)', border: '1px solid var(--border-color)',
-        borderRadius: 10, padding: '28px 32px', marginBottom: 24,
-        position: 'relative', overflow: 'hidden'
-      }}>
-        <div style={{ position: 'relative', zIndex: 1 }}>
-          <div style={{ fontSize: '.72rem', fontWeight: 700, letterSpacing: '2.5px', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: 4 }}>
-            Painel Administrativo
-          </div>
-          <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.7rem', fontWeight: 600, color: 'var(--text-primary)', marginBottom: 4 }}>
-            Olá, Admin
-          </h1>
-          <p style={{ fontSize: '.85rem', color: 'var(--text-muted)', maxWidth: 420 }}>
+    <div className={styles.page}>
+      <div className={styles.hero}>
+        <div className={styles.heroContent}>
+          <div className={styles.heroSub}>Painel Administrativo</div>
+          <h1 className={styles.heroTitle}>Olá, Admin</h1>
+          <p className={styles.heroDesc}>
             Acompanhe agendamentos, gerencie barbeiros e especialidades.
           </p>
         </div>
       </div>
 
-      <div className="stats-row" style={{
-        display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: 12, marginBottom: 24
-      }}>
-        <div className="stat" style={{
-          padding: 18, background: 'var(--bg-surface)', border: '1px solid var(--border-color)',
-          borderRadius: 8, position: 'relative', overflow: 'hidden'
-        }}>
-          <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: 2, background: 'var(--gold)' }}></div>
-          <div style={{ fontSize: '1.8rem', fontWeight: 700, lineHeight: 1.2 }}>{todayAppts.length}</div>
-          <div style={{ fontSize: '.78rem', color: 'var(--text-muted)', marginTop: 2 }}>Agendamentos hoje</div>
+      <div className={styles.statsRow}>
+        <div className={styles.statCard}>
+          <div className={`${styles.statLine} ${styles.statLineGold}`}></div>
+          {loading ? (
+             <div className={styles.skeleton} style={{ width: 60, height: 32, marginBottom: 8 }} />
+          ) : (
+             <div className={styles.statVal}>{todayAppts.length}</div>
+          )}
+          <div className={styles.statLabel}>Agendamentos hoje</div>
         </div>
-        <div className="stat" style={{
-          padding: 18, background: 'var(--bg-surface)', border: '1px solid var(--border-color)',
-          borderRadius: 8, position: 'relative', overflow: 'hidden'
-        }}>
-          <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: 2, background: 'var(--sky)' }}></div>
-          <div style={{ fontSize: '1.8rem', fontWeight: 700, lineHeight: 1.2 }}>{clients}</div>
-          <div style={{ fontSize: '.78rem', color: 'var(--text-muted)', marginTop: 2 }}>Clientes atendidos</div>
+        <div className={styles.statCard}>
+          <div className={`${styles.statLine} ${styles.statLineSky}`}></div>
+          {loading ? (
+             <div className={styles.skeleton} style={{ width: 60, height: 32, marginBottom: 8 }} />
+          ) : (
+             <div className={styles.statVal}>{clients}</div>
+          )}
+          <div className={styles.statLabel}>Clientes atendidos</div>
         </div>
-        <div className="stat" style={{
-          padding: 18, background: 'var(--bg-surface)', border: '1px solid var(--border-color)',
-          borderRadius: 8, position: 'relative', overflow: 'hidden'
-        }}>
-          <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: 2, background: 'var(--emerald)' }}></div>
-          <div style={{ fontSize: '1.8rem', fontWeight: 700, lineHeight: 1.2 }}>{barbers.length}</div>
-          <div style={{ fontSize: '.78rem', color: 'var(--text-muted)', marginTop: 2 }}>Barbeiros ativos</div>
+        <div className={styles.statCard}>
+          <div className={`${styles.statLine} ${styles.statLineEmerald}`}></div>
+          {loading ? (
+             <div className={styles.skeleton} style={{ width: 60, height: 32, marginBottom: 8 }} />
+          ) : (
+             <div className={styles.statVal}>{barbers.length}</div>
+          )}
+          <div className={styles.statLabel}>Barbeiros ativos</div>
         </div>
-        <div className="stat" style={{
-          padding: 18, background: 'var(--bg-surface)', border: '1px solid var(--border-color)',
-          borderRadius: 8, position: 'relative', overflow: 'hidden'
-        }}>
-          <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: 2, background: 'var(--rust)' }}></div>
-          <div style={{ fontSize: '1.8rem', fontWeight: 700, lineHeight: 1.2 }}>{occ}%</div>
-          <div style={{ fontSize: '.78rem', color: 'var(--text-muted)', marginTop: 2 }}>Ocupação</div>
+        <div className={styles.statCard}>
+          <div className={`${styles.statLine} ${styles.statLineRust}`}></div>
+          {loading ? (
+             <div className={styles.skeleton} style={{ width: 60, height: 32, marginBottom: 8 }} />
+          ) : (
+             <div className={styles.statVal}>{occ}%</div>
+          )}
+          <div className={styles.statLabel}>Ocupação</div>
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 0.8fr', gap: 16 }}>
-        <div className="card" style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-color)', borderRadius: 8, padding: 20 }}>
-          <div className="card-head" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
+      <div className={styles.gridCols}>
+        <div className={styles.card}>
+          <div className={styles.cardHead}>
             <div>
-              <div style={{ fontSize: '.95rem', fontWeight: 600 }}>Agendamentos de Hoje</div>
-              <div style={{ fontSize: '.78rem', color: 'var(--text-muted)' }}>{today}</div>
+              <div className={styles.cardTitle}>Agendamentos de Hoje</div>
+              <div className={styles.cardSub}>{today}</div>
             </div>
           </div>
-          {tdSorted.length > 0 ? tdSorted.map(a => (
-            <div key={a.id} className="appt-mini" style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 0', borderBottom: '1px solid var(--divider-color)' }}>
-              <div className="appt-time-box" style={{
-                width: 48, height: 48, borderRadius: 6, background: 'rgba(201,168,76,.06)',
-                border: '1px solid rgba(201,168,76,.12)', display: 'flex', flexDirection: 'column',
-                alignItems: 'center', justifyContent: 'center', flexShrink: 0
-              }}>
-                <div style={{ fontSize: '.95rem', fontWeight: 700, color: 'var(--gold)', lineHeight: 1 }}>{a.time}</div>
+          {loading ? (
+             Array.from({ length: 3 }).map((_, i) => (
+                <div key={i} className={styles.apptMini}>
+                  <div className={styles.skeleton} style={{ width: 48, height: 48, borderRadius: 6 }} />
+                  <div className={styles.apptInfo}>
+                    <div className={styles.skeleton} style={{ width: 100, height: 14, marginBottom: 6 }} />
+                    <div className={styles.skeleton} style={{ width: 150, height: 12 }} />
+                  </div>
+                </div>
+             ))
+          ) : tdSorted.length > 0 ? tdSorted.map(a => (
+            <div key={a.id} className={styles.apptMini}>
+              <div className={`${styles.apptTimeBox} ${styles.apptTimeBoxFixed}`}>
+                <div className={styles.apptTimeVal}>{a.time}</div>
               </div>
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontSize: '.85rem', fontWeight: 600, color: 'var(--text-primary)' }}>{a.client?.name || 'Cliente'}</div>
-                <div style={{ fontSize: '.75rem', color: 'var(--text-muted)' }}>
+              <div className={styles.apptInfo}>
+                <div className={styles.apptClient}>{a.client?.name || 'Cliente'}</div>
+                <div className={styles.apptDet}>
                   {a.specialty.name} · {a.barber.name}
                 </div>
               </div>
             </div>
           )) : (
-            <p style={{ fontSize: '.82rem', color: 'var(--text-muted)', padding: '12px 0' }}>Nenhum agendamento hoje.</p>
+            <p className={styles.emptyState}>Nenhum agendamento hoje.</p>
           )}
         </div>
-        <div className="card" style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-color)', borderRadius: 8, padding: 20 }}>
-          <div className="card-head" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
+
+        <div className={styles.card}>
+          <div className={styles.cardHead}>
             <div>
-              <div style={{ fontSize: '.95rem', fontWeight: 600 }}>Próximos</div>
-              <div style={{ fontSize: '.78rem', color: 'var(--text-muted)' }}>Agendamentos futuros</div>
+              <div className={styles.cardTitle}>Próximos</div>
+              <div className={styles.cardSub}>Agendamentos futuros</div>
             </div>
           </div>
-          {upSorted.length > 0 ? upSorted.map(a => (
-            <div key={a.id} className="appt-mini" style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 0', borderBottom: '1px solid var(--divider-color)' }}>
-              <div className="appt-time-box" style={{
-                width: 'auto', padding: '6px 10px', borderRadius: 6,
-                background: 'rgba(201,168,76,.06)', border: '1px solid rgba(201,168,76,.12)',
-                display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0
-              }}>
-                <div style={{ fontSize: '.75rem', fontWeight: 700, color: 'var(--gold)', lineHeight: 1 }}>{formatDate(a.date)}</div>
+          {loading ? (
+             Array.from({ length: 3 }).map((_, i) => (
+                <div key={i} className={styles.apptMini}>
+                  <div className={styles.skeleton} style={{ width: 70, height: 32, borderRadius: 6 }} />
+                  <div className={styles.apptInfo}>
+                    <div className={styles.skeleton} style={{ width: 100, height: 14, marginBottom: 6 }} />
+                    <div className={styles.skeleton} style={{ width: 120, height: 12 }} />
+                  </div>
+                </div>
+             ))
+          ) : upSorted.length > 0 ? upSorted.map(a => (
+            <div key={a.id} className={styles.apptMini}>
+              <div className={`${styles.apptTimeBox} ${styles.apptTimeBoxAuto}`}>
+                <div className={styles.apptTimeValSm}>{formatDate(a.date)}</div>
               </div>
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontSize: '.85rem', fontWeight: 600, color: 'var(--text-primary)' }}>{a.client?.name || 'Cliente'}</div>
-                <div style={{ fontSize: '.75rem', color: 'var(--text-muted)' }}>
+              <div className={styles.apptInfo}>
+                <div className={styles.apptClient}>{a.client?.name || 'Cliente'}</div>
+                <div className={styles.apptDet}>
                   {a.time} · {a.specialty.name}
                 </div>
               </div>
             </div>
           )) : (
-            <p style={{ fontSize: '.82rem', color: 'var(--text-muted)', padding: '12px 0' }}>Nenhum futuro.</p>
+            <p className={styles.emptyState}>Nenhum futuro.</p>
           )}
         </div>
       </div>
-
-      <style>{`
-        @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        .appt-mini:last-child { border-bottom: none !important; }
-        @media(max-width:900px) {
-          .grid-2 { grid-template-columns: 1fr !important; }
-          .stats-row { grid-template-columns: 1fr 1fr !important; }
-        }
-        @media(max-width:480px) {
-          .stats-row { grid-template-columns: 1fr !important; }
-        }
-      `}</style>
     </div>
   );
 }

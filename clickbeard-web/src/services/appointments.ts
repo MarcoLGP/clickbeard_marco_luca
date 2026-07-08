@@ -35,3 +35,8 @@ export async function createAppointment(data: {
 export async function cancelAppointment(id: number): Promise<void> {
   await api.delete(`/appointments/${id}`);
 }
+
+export async function getBarberSlots(barberId: number, date: string): Promise<string[]> {
+  const { data } = await api.get(`/appointments/barber/${barberId}/slots`, { params: { date } });
+  return data;
+}

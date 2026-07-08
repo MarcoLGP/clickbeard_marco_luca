@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { listAppointments } from '../services/appointments';
 import type { Appointment } from '../services/appointments';
+import styles from './AdminAppointments.module.css';
+import sharedStyles from '../styles/shared.module.css';
 
 const MONTHS = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
 const MONTHS_FULL = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
@@ -21,9 +23,13 @@ export default function AdminAppointments() {
   const [appointments, setAppointments] = useState<Appointment[]>([]);
   const [filter, setFilter] = useState<'today' | 'future' | 'all'>('today');
   const [detailId, setDetailId] = useState<number | null>(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    listAppointments().then(setAppointments).catch(() => {});
+    listAppointments()
+      .then(setAppointments)
+      .catch(() => {})
+      .finally(() => setLoading(false));
   }, []);
 
   const today = new Date().toISOString().split('T')[0];
@@ -42,23 +48,23 @@ export default function AdminAppointments() {
   ];
 
   return (
-    <div className="page active" style={{ animation: 'fadeUp .35s ease' }}>
-      <div className="sec-head" style={{ marginBottom: 24 }}>
-        <div className="sec-row">
+    <div className={styles.page}>
+      <div className={styles.secHead}>
+        <div className={styles.secRow}>
           <div>
-            <div className="sec-title">Agendamentos</div>
-            <div className="sec-sub">Todos os agendamentos da barbearia</div>
+            <div className={styles.secTitle}>Agendamentos</div>
+            <div className={styles.secSub}>Todos os agendamentos da barbearia</div>
           </div>
-          <div className="tabs">
+          <div className={styles.tabs}>
             {tabs.map(t => (
               <button key={t.key} onClick={() => setFilter(t.key)}
-                className={`tab-btn${filter === t.key ? ' on' : ''}`}>{t.label}</button>
+                className={`${styles.tabBtn} ${filter === t.key ? styles.tabBtnOn : ''}`}>{t.label}</button>
             ))}
           </div>
         </div>
       </div>
 
-      <div className="tbl-wrap">
+      <div className={styles.tblWrap}>
         <table>
           <thead>
             <tr>
@@ -68,21 +74,32 @@ export default function AdminAppointments() {
             </tr>
           </thead>
           <tbody>
-            {filtered.length === 0 ? (
-              <tr><td colSpan={6} style={{ textAlign: 'center', padding: 36, color: 'var(--text-muted)' }}>Nenhum agendamento.</td></tr>
+            {loading ? (
+               Array.from({ length: 5 }).map((_, i) => (
+                 <tr key={i}>
+                   <td><div className={styles.skeleton} style={{ width: 80, height: 16 }} /></td>
+                   <td><div className={styles.skeleton} style={{ width: 120, height: 16 }} /></td>
+                   <td><div className={styles.skeleton} style={{ width: 100, height: 16 }} /></td>
+                   <td><div className={styles.skeleton} style={{ width: 100, height: 16 }} /></td>
+                   <td><div className={styles.skeleton} style={{ width: 80, height: 24, borderRadius: 12 }} /></td>
+                   <td><div className={styles.skeleton} style={{ width: 30, height: 30, borderRadius: 6 }} /></td>
+                 </tr>
+               ))
+            ) : filtered.length === 0 ? (
+              <tr><td colSpan={6} className={styles.emptyState}>Nenhum agendamento.</td></tr>
             ) : filtered.map(a => (
               <tr key={a.id}>
-                <td className="td-w">{a.date === today ? a.time : `${formatDate(a.date)} ${a.time}`}</td>
-                <td className="td-w">{a.client?.name || '—'}</td>
+                <td className={styles.tdW}>{a.date === today ? a.time : `${formatDate(a.date)} ${a.time}`}</td>
+                <td className={styles.tdW}>{a.client?.name || '—'}</td>
                 <td>{a.barber.name}</td>
                 <td>{a.specialty.name}</td>
                 <td>
-                  <span className={`tag ${a.status === 'CONFIRMED' ? 'tag-ok' : 'tag-cancel'}`}>
+                  <span className={`${sharedStyles.tag} ${a.status === 'CONFIRMED' ? sharedStyles.tagOk : sharedStyles.tagCancel}`}>
                     {a.status === 'CONFIRMED' ? 'Confirmado' : 'Cancelado'}
                   </span>
                 </td>
                 <td>
-                  <button className="btn btn-icon btn-outline" style={{ width: 30, height: 30, fontSize: '.75rem' }} onClick={() => setDetailId(a.id)}>
+                  <button className={`${sharedStyles.btn} ${sharedStyles.btnOutline}`} style={{ width: 30, height: 30, padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '.75rem' }} onClick={() => setDetailId(a.id)}>
                     <i className="fa-solid fa-eye"></i>
                   </button>
                 </td>
@@ -92,55 +109,51 @@ export default function AdminAppointments() {
         </table>
       </div>
 
-      <div className={`overlay${detailId ? ' open' : ''}`} style={{ display: detailId ? 'flex' : 'none' }}>
-        <div className="modal" style={{ maxWidth: 420 }}>
-          <div className="modal-head">
-            <div className="modal-title">Detalhes do Agendamento</div>
-            <button className="modal-x" onClick={() => setDetailId(null)}><i className="fa-solid fa-xmark"></i></button>
-          </div>
-          {detail && (
-            <div>
-              <div className="bk-row">
-                <span className="bk-lbl"><i className="fa-regular fa-user"></i> Cliente</span>
-                <span className="bk-val">{detail.client?.name || '—'}</span>
+      {detailId && detail && (
+        <div className={styles.overlay} onClick={() => setDetailId(null)}>
+          <div className={styles.modal} onClick={e => e.stopPropagation()}>
+            <div className={styles.modalHead}>
+              <div className={styles.modalTitle}>Detalhes do Agendamento</div>
+              <button className={styles.modalX} onClick={() => setDetailId(null)}><i className="fa-solid fa-xmark"></i></button>
+            </div>
+            <div className={styles.modalBody}>
+              <div className={styles.bkRow}>
+                <span className={styles.bkLbl}><i className="fa-regular fa-user"></i> Cliente</span>
+                <span className={styles.bkVal}>{detail.client?.name || '—'}</span>
               </div>
-              <div className="bk-row">
-                <span className="bk-lbl"><i className="fa-regular fa-envelope"></i> E-mail</span>
-                <span className="bk-val">{detail.client?.email || '—'}</span>
+              <div className={styles.bkRow}>
+                <span className={styles.bkLbl}><i className="fa-regular fa-envelope"></i> E-mail</span>
+                <span className={styles.bkVal}>{detail.client?.email || '—'}</span>
               </div>
-              <div className="bk-row">
-                <span className="bk-lbl"><i className="fa-solid fa-scissors"></i> Barbeiro</span>
-                <span className="bk-val">{detail.barber.name}</span>
+              <div className={styles.bkRow}>
+                <span className={styles.bkLbl}><i className="fa-solid fa-scissors"></i> Barbeiro</span>
+                <span className={styles.bkVal}>{detail.barber.name}</span>
               </div>
-              <div className="bk-row">
-                <span className="bk-lbl"><i className="fa-solid fa-star"></i> Serviço</span>
-                <span className="bk-val">{detail.specialty.name}</span>
+              <div className={styles.bkRow}>
+                <span className={styles.bkLbl}><i className="fa-solid fa-star"></i> Serviço</span>
+                <span className={styles.bkVal}>{detail.specialty.name}</span>
               </div>
-              <div className="bk-row">
-                <span className="bk-lbl"><i className="fa-regular fa-calendar"></i> Data</span>
-                <span className="bk-val">{formatDateFull(detail.date)}</span>
+              <div className={styles.bkRow}>
+                <span className={styles.bkLbl}><i className="fa-regular fa-calendar"></i> Data</span>
+                <span className={styles.bkVal}>{formatDateFull(detail.date)}</span>
               </div>
-              <div className="bk-row">
-                <span className="bk-lbl"><i className="fa-regular fa-clock"></i> Horário</span>
-                <span className="bk-val">{detail.time}</span>
+              <div className={styles.bkRow}>
+                <span className={styles.bkLbl}><i className="fa-regular fa-clock"></i> Horário</span>
+                <span className={styles.bkVal}>{detail.time}</span>
               </div>
-              <div className="bk-row">
-                <span className="bk-lbl"><i className="fa-solid fa-circle"></i> Status</span>
-                <span className={`tag ${detail.status === 'CONFIRMED' ? 'tag-ok' : 'tag-cancel'}`} style={{ fontSize: '.78rem' }}>
+              <div className={styles.bkRow}>
+                <span className={styles.bkLbl}><i className="fa-solid fa-circle"></i> Status</span>
+                <span className={`${sharedStyles.tag} ${detail.status === 'CONFIRMED' ? sharedStyles.tagOk : sharedStyles.tagCancel}`} style={{ fontSize: '.78rem' }}>
                   {detail.status === 'CONFIRMED' ? 'Confirmado' : 'Cancelado'}
                 </span>
               </div>
             </div>
-          )}
-          <div className="modal-foot">
-            <button className="btn btn-outline btn-sm" onClick={() => setDetailId(null)}>Fechar</button>
+            <div className={styles.modalFoot}>
+              <button className={`${sharedStyles.btn} ${sharedStyles.btnOutline} ${sharedStyles.btnSm}`} onClick={() => setDetailId(null)}>Fechar</button>
+            </div>
           </div>
         </div>
-      </div>
-
-      <style>{`
-        @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-      `}</style>
+      )}
     </div>
   );
 }

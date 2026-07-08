@@ -10,6 +10,7 @@ appointmentRoutes.use(authMiddleware);
 
 appointmentRoutes.post('/', appointmentController.create);
 appointmentRoutes.get('/', appointmentController.list);
+appointmentRoutes.get('/barber/:barberId/slots', appointmentController.getBarberSlots);
 appointmentRoutes.delete('/:id', appointmentController.cancel);
 
 export default appointmentRoutes;

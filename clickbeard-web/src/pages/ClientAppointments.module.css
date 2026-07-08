@@ -1,0 +1,176 @@
+.page {
+  animation: fadeUp 0.35s ease;
+}
+
+.secHead {
+  margin-bottom: 24px;
+}
+
+.secRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.secTitle {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.secDesc {
+  font-size: .85rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.apptList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--text-muted);
+}
+
+.emptyIcon {
+  font-size: 2.4rem;
+  color: var(--smoke);
+  margin-bottom: 12px;
+  display: block;
+}
+
+.emptyTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.emptyDesc {
+  font-size: .82rem;
+}
+
+.apptRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  transition: all 0.2s;
+}
+
+.apptRow:hover {
+  border-color: var(--smoke);
+}
+
+.apptRowCancelled {
+  opacity: 0.6;
+}
+
+.apptDateBlock {
+  width: 54px;
+  height: 54px;
+  border-radius: 8px;
+  background: rgba(201, 168, 76, 0.06);
+  border: 1px solid rgba(201, 168, 76, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.apptDateDay {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.apptDateMonth {
+  font-size: .6rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 1px;
+}
+
+.apptInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.apptInfoTop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.apptSpecName {
+  font-size: .92rem;
+  font-weight: 600;
+}
+
+.apptDet {
+  font-size: .78rem;
+  color: var(--text-muted);
+}
+
+.apptDet i {
+  margin-right: 3px;
+}
+
+.apptEnd {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+/* Skeleton Loading */
+.skeleton {
+  background: var(--bg-hover);
+  border-radius: var(--radius-sm);
+  animation: pulse 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.6; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 480px) {
+  .apptRow {
+    padding: 12px;
+    gap: 10px;
+  }
+  
+  .apptDateBlock {
+    width: 44px;
+    height: 44px;
+  }
+  
+  .apptDateDay {
+    font-size: 1rem;
+  }
+  
+  .apptSpecName {
+    font-size: .82rem;
+  }
+}

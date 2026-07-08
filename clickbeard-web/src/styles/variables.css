@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css');
+
+:root {
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Cormorant Garamond', 'Georgia', serif;
+  --sidebar-w: 230px;
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --shadow-card: 0 1px 3px rgba(0,0,0,.08);
+  --shadow-elevated: 0 8px 32px rgba(0,0,0,.12);
+}
+
+[data-theme="dark"] {
+  --noir: #0A0A0A;
+  --charcoal: #141414;
+  --onyx: #1C1C1E;
+  --graphite: #2A2A2C;
+  --smoke: #3A3A3C;
+  --ash: #636366;
+  --silver: #8E8E93;
+  --pearl: #C7C7CC;
+  --cream: #F2F2F7;
+  --white: #FFFFFF;
+  --caramel: #B8943E;
+  --gold: #C9A84C;
+  --honey: #D4B85A;
+  --champagne: #E2CC82;
+  --rust: #C45C3A;
+  --emerald: #2D9B6E;
+  --sky: #4A90D9;
+  --bg-main: var(--noir);
+  --bg-surface: var(--charcoal);
+  --bg-raised: var(--onyx);
+  --bg-hover: rgba(255,255,255,.04);
+  --border-color: var(--graphite);
+  --text-primary: var(--cream);
+  --text-secondary: var(--silver);
+  --text-muted: var(--ash);
+  --divider-color: rgba(255,255,255,.04);
+  --input-bg: var(--charcoal);
+  --input-border: var(--graphite);
+  --card-bg: var(--charcoal);
+  --table-header-bg: rgba(255,255,255,.015);
+  --table-row-hover: rgba(255,255,255,.02);
+}
+
+[data-theme="light"] {
+  --noir: #FFFFFF;
+  --charcoal: #F7F5F2;
+  --onyx: #EFECE8;
+  --graphite: #D9D4CE;
+  --smoke: #BFB9B2;
+  --ash: #8A847E;
+  --silver: #6B6560;
+  --pearl: #4A4440;
+  --cream: #1C1A18;
+  --white: #000000;
+  --caramel: #B8943E;
+  --gold: #B8860B;
+  --honey: #A0750A;
+  --champagne: #8B6508;
+  --rust: #C45C3A;
+  --emerald: #1E7A54;
+  --sky: #3A7BC8;
+  --bg-main: #F7F5F2;
+  --bg-surface: #FFFFFF;
+  --bg-raised: #EFECE8;
+  --bg-hover: rgba(0,0,0,.04);
+  --border-color: var(--graphite);
+  --text-primary: var(--cream);
+  --text-secondary: var(--silver);
+  --text-muted: var(--ash);
+  --divider-color: rgba(0,0,0,.06);
+  --input-bg: var(--noir);
+  --input-border: var(--graphite);
+  --card-bg: var(--noir);
+  --table-header-bg: rgba(0,0,0,.02);
+  --table-row-hover: rgba(0,0,0,.015);
+}

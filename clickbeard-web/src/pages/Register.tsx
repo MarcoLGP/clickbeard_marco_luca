@@ -2,12 +2,16 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useToast } from '../contexts/ToastContext';
 import api from '../services/api';
+import styles from './Register.module.css';
+import sharedStyles from '../styles/shared.module.css';
 
 export default function Register() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirm, setShowConfirm] = useState(false);
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
   const navigate = useNavigate();
@@ -35,22 +39,75 @@ export default function Register() {
     }
   }
 
+  function getPasswordStrength() {
+    if (!password) return { width: '0%', color: 'var(--input-bg)', text: '' };
+    if (password.length < 6) return { width: '33%', color: 'var(--rust)', text: 'Fraca' };
+    if (password.length >= 8 && /[A-Z]/.test(password) && /[0-9]/.test(password)) {
+      return { width: '100%', color: 'var(--emerald)', text: 'Forte' };
+    }
+    return { width: '66%', color: 'var(--gold)', text: 'Média' };
+  }
+
+  const strength = getPasswordStrength();
+
   return (
-    <div className="screen active" style={{ alignItems: 'center', justifyContent: 'center', background: 'var(--bg-main)' }}>
-      <div className="register-card">
-        <h1 className="login-heading" style={{ fontSize: '1.6rem' }}>Criar conta</h1>
-        <p className="login-sub" style={{ marginBottom: 24 }}>Cadastre-se para agendar seu horário.</p>
+    <div className={`${styles.screen} ${styles.active}`}>
+      <div className={styles.registerCard}>
+        <h1 className={styles.loginHeading}>Criar conta</h1>
+        <p className={styles.loginSub}>Cadastre-se para agendar seu horário.</p>
+        
         <form onSubmit={handleSubmit}>
-          <div className="field"><label>Nome completo</label><input type="text" value={name} onChange={e => setName(e.target.value)} placeholder="Seu nome" required /></div>
-          <div className="field"><label>E-mail</label><input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="seu@email.com" required /></div>
-          <div className="field"><label>Senha</label><input type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Mínimo 6 caracteres" required /></div>
-          <div className="field"><label>Confirmar senha</label><input type="password" value={confirm} onChange={e => setConfirm(e.target.value)} placeholder="Repita a senha" required /></div>
-          <button type="submit" className="btn btn-gold" style={{ width: '100%' }} disabled={loading}>
+          <div className={sharedStyles.field}>
+            <label>Nome completo</label>
+            <input type="text" value={name} onChange={e => setName(e.target.value)} placeholder="Seu nome" required />
+          </div>
+          <div className={sharedStyles.field}>
+            <label>E-mail</label>
+            <input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="seu@email.com" required />
+          </div>
+          <div className={sharedStyles.field}>
+            <label>Senha</label>
+            <div style={{ position: 'relative' }}>
+              <input type={showPassword ? "text" : "password"} value={password} onChange={e => setPassword(e.target.value)} placeholder="Mínimo 6 caracteres" required style={{ paddingRight: '40px' }} />
+              <button type="button" onClick={() => setShowPassword(!showPassword)} style={{
+                position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)',
+                background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer',
+                fontSize: '1rem', padding: '4px'
+              }}>
+                <i className={`fa-regular ${showPassword ? 'fa-eye-slash' : 'fa-eye'}`}></i>
+              </button>
+            </div>
+            {password.length > 0 && (
+              <>
+                <div className={styles.passwordStrength}>
+                  <div className={styles.strengthBar} style={{ width: strength.width, background: strength.color }}></div>
+                </div>
+                <div className={styles.strengthText} style={{ color: strength.color }}>{strength.text}</div>
+              </>
+            )}
+          </div>
+          <div className={sharedStyles.field}>
+            <label>Confirmar senha</label>
+            <div style={{ position: 'relative' }}>
+              <input type={showConfirm ? "text" : "password"} value={confirm} onChange={e => setConfirm(e.target.value)} placeholder="Repita a senha" required style={{ paddingRight: '40px' }} />
+              <button type="button" onClick={() => setShowConfirm(!showConfirm)} style={{
+                position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)',
+                background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer',
+                fontSize: '1rem', padding: '4px'
+              }}>
+                <i className={`fa-regular ${showConfirm ? 'fa-eye-slash' : 'fa-eye'}`}></i>
+              </button>
+            </div>
+          </div>
+          <button type="submit" className={`${sharedStyles.btn} ${sharedStyles.btnGold}`} style={{ width: '100%', marginTop: '10px' }} disabled={loading}>
             {loading ? <i className="fa-solid fa-spinner fa-spin"></i> : <i className="fa-solid fa-user-plus"></i>}
             Criar conta
           </button>
         </form>
-        <div className="login-footer" style={{ marginTop: 20 }}>Já tem conta? <a href="#" onClick={(e) => { e.preventDefault(); navigate('/login'); }}>Entrar</a></div>
+        
+        <div className={styles.loginFooter}>
+          Já tem conta? <a href="#" onClick={(e) => { e.preventDefault(); navigate('/login'); }}>Entrar</a>
+        </div>
       </div>
     </div>
   );
