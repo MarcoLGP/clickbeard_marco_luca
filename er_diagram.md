@@ -5,7 +5,7 @@ erDiagram
         string name
         string email
         string password
-        enum role "CLIENT, ADMIN"
+        enum role "CLIENT, ADMIN, BARBER"
         datetime createdAt
         datetime updatedAt
     }
@@ -18,11 +18,22 @@ erDiagram
         datetime createdAt
     }
 
+    ResetToken {
+        int id PK
+        string token
+        int userId FK
+        datetime expiresAt
+        boolean used
+        datetime createdAt
+    }
+
     Barber {
         int id PK
         string name
         int age
         datetime hiredAt
+        boolean isActive
+        int userId FK "nullable, unique"
         datetime createdAt
         datetime updatedAt
     }
@@ -30,6 +41,7 @@ erDiagram
     Specialty {
         int id PK
         string name
+        boolean isActive
         datetime createdAt
         datetime updatedAt
     }
@@ -53,6 +65,8 @@ erDiagram
 
     User ||--o{ Appointment : "faz"
     User ||--o{ RefreshToken : "possui"
+    User ||--o{ ResetToken : "recupera"
+    User |o--|| Barber : "é"
     Barber ||--o{ Appointment : "atende"
     Specialty ||--o{ Appointment : "é para"
     Barber }o--o{ Specialty : "oferece"
