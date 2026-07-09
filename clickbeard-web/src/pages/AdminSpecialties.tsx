@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useToast } from '../contexts/ToastContext';
 import { useConfirm } from '../contexts/ConfirmContext';
-import { listSpecialties, createSpecialty, deleteSpecialty } from '../services/specialties';
+import { listSpecialties, createSpecialty, updateSpecialty, deleteSpecialty } from '../services/specialties';
 import type { Specialty } from '../services/specialties';
 import { listBarbers } from '../services/barbers';
 import type { Barber } from '../services/barbers';
@@ -17,6 +17,7 @@ export default function AdminSpecialties() {
   const [name, setName] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [editingSpecialty, setEditingSpecialty] = useState<Specialty | null>(null);
 
   useEffect(() => {
     Promise.all([
@@ -25,18 +26,35 @@ export default function AdminSpecialties() {
     ]).finally(() => setLoading(false));
   }, []);
 
+  function resetForm() {
+    setName('');
+    setEditingSpecialty(null);
+  }
+
+  function openEdit(spec: Specialty) {
+    setEditingSpecialty(spec);
+    setName(spec.name);
+    setShowModal(true);
+  }
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!name) { toast('Digite o nome da especialidade.', 'warn'); return; }
     setSubmitting(true);
     try {
-      const spec = await createSpecialty(name);
-      setSpecialties(prev => [...prev, spec]);
-      toast(`Especialidade "${name}" adicionada!`);
+      if (editingSpecialty) {
+        const updated = await updateSpecialty(editingSpecialty.id, name);
+        setSpecialties(prev => prev.map(s => s.id === updated.id ? updated : s));
+        toast(`Especialidade "${name}" atualizada!`);
+      } else {
+        const spec = await createSpecialty(name);
+        setSpecialties(prev => [...prev, spec]);
+        toast(`Especialidade "${name}" adicionada!`);
+      }
       setShowModal(false);
-      setName('');
+      resetForm();
     } catch (err: any) {
-      toast(err?.response?.data?.message || 'Erro ao adicionar.', 'err');
+      toast(err?.response?.data?.message || 'Erro ao salvar.', 'err');
     } finally {
       setSubmitting(false);
     }
@@ -44,10 +62,10 @@ export default function AdminSpecialties() {
 
   async function handleDelete(id: number, name: string) {
     const isConfirmed = await confirm({
-      title: 'Excluir Especialidade',
-      message: `Deseja realmente excluir "${name}"?`,
+      title: 'Remover Especialidade',
+      message: `Deseja realmente remover "${name}"? Os agendamentos futuros serão cancelados automaticamente.`,
       type: 'danger',
-      confirmText: 'Excluir'
+      confirmText: 'Remover'
     });
 
     if (!isConfirmed) return;
@@ -66,7 +84,7 @@ export default function AdminSpecialties() {
   }
 
   return (
-    <div className={styles.page}>
+    <main className={styles.page}>
       <div className={styles.secHead}>
         <div className={styles.secRow}>
           <div>
@@ -112,20 +130,25 @@ export default function AdminSpecialties() {
                   <div className={styles.specCount}>{bc} barbeiro(s)</div>
                 </div>
               </div>
-              <button className={`${sharedStyles.btn} ${sharedStyles.btnOutline} ${styles.delBtn}`} onClick={() => handleDelete(s.id, s.name)}>
-                <i className="fa-solid fa-trash"></i>
-              </button>
+              <div className={styles.specActions}>
+                <button aria-label="Editar Especialidade" className={`${sharedStyles.btn} ${sharedStyles.btnOutline} ${styles.editBtn}`} onClick={() => openEdit(s)}>
+                  <i className="fa-solid fa-pen"></i>
+                </button>
+                <button aria-label="Remover Especialidade" className={`${sharedStyles.btn} ${sharedStyles.btnOutline} ${styles.delBtn}`} onClick={() => handleDelete(s.id, s.name)}>
+                  <i className="fa-solid fa-trash"></i>
+                </button>
+              </div>
             </div>
           );
         })}
       </div>
 
       {showModal && (
-        <div className={styles.overlay} onClick={() => setShowModal(false)}>
-          <div className={styles.modal} onClick={e => e.stopPropagation()}>
+        <div className={styles.overlay} onClick={() => { setShowModal(false); resetForm(); }}>
+          <div className={styles.modal} onClick={e => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="modalTitle">
             <div className={styles.modalHead}>
-              <div className={styles.modalTitle}>Nova Especialidade</div>
-              <button className={styles.modalX} onClick={() => setShowModal(false)}>
+              <div id="modalTitle" className={styles.modalTitle}>{editingSpecialty ? 'Editar Especialidade' : 'Nova Especialidade'}</div>
+              <button aria-label="Fechar Modal" className={styles.modalX} onClick={() => { setShowModal(false); resetForm(); }}>
                 <i className="fa-solid fa-xmark"></i>
               </button>
             </div>
@@ -137,15 +160,16 @@ export default function AdminSpecialties() {
                 </div>
               </div>
               <div className={styles.modalFoot}>
-                <button type="button" className={`${sharedStyles.btn} ${sharedStyles.btnOutline} ${sharedStyles.btnSm}`} onClick={() => setShowModal(false)}>Cancelar</button>
+                <button type="button" className={`${sharedStyles.btn} ${sharedStyles.btnOutline} ${sharedStyles.btnSm}`} onClick={() => { setShowModal(false); resetForm(); }}>Cancelar</button>
                 <button type="submit" className={`${sharedStyles.btn} ${sharedStyles.btnGold} ${sharedStyles.btnSm}`} disabled={submitting}>
-                  {submitting ? <i className="fa-solid fa-spinner fa-spin"></i> : <i className="fa-solid fa-plus"></i>} Adicionar
+                  {submitting ? <i className="fa-solid fa-spinner fa-spin"></i> : <i className={`fa-solid ${editingSpecialty ? 'fa-floppy-disk' : 'fa-plus'}`}></i>}
+                  {editingSpecialty ? 'Salvar' : 'Adicionar'}
                 </button>
               </div>
             </form>
           </div>
         </div>
       )}
-    </div>
+    </main>
   );
 }

@@ -7,7 +7,7 @@ export function authMiddleware(req: AuthRequest, res: Response, next: NextFuncti
   const token = req.cookies.accessToken;
 
   if (!token) {
-    throw new AppError('JWT token is missing from cookies', 401);
+    throw new AppError('Token JWT ausente nos cookies', 401);
   }
 
   try {
@@ -15,13 +15,13 @@ export function authMiddleware(req: AuthRequest, res: Response, next: NextFuncti
     req.user = decoded;
     next();
   } catch {
-    throw new AppError('Invalid JWT token', 401);
+    throw new AppError('Token JWT inválido', 401);
   }
 }
 
 export function adminMiddleware(req: AuthRequest, res: Response, next: NextFunction) {
   if (!req.user || req.user.role !== 'ADMIN') {
-    throw new AppError('Access denied. Admins only.', 403);
+    throw new AppError('Acesso negado. Apenas administradores.', 403);
   }
   next();
 }

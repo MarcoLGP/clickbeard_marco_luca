@@ -6,7 +6,7 @@ export class AppointmentService {
     // Basic time validation (8h to 18h, 30 min increments could be checked here)
     const [hour, minute] = time.split(':').map(Number);
     if (hour === undefined || minute === undefined || hour < 8 || hour > 18 || (hour === 18 && minute > 0)) {
-      throw new AppError('Appointments must be between 08:00 and 18:00');
+      throw new AppError('Agendamentos devem ser entre 08:00 e 18:00');
     }
 
     // Check if client already has an appointment at this same time
@@ -81,6 +81,20 @@ export class AppointmentService {
     });
   }
 
+  async listForBarber(barberId: number) {
+    return prisma.appointment.findMany({
+      where: { barberId },
+      include: {
+        client: { select: { id: true, name: true, email: true } },
+        specialty: true
+      },
+      orderBy: [
+        { date: 'asc' },
+        { time: 'asc' }
+      ]
+    });
+  }
+
   async getBarberSlots(barberId: number, date: string): Promise<string[]> {
     const appointments = await prisma.appointment.findMany({
       where: {
@@ -99,15 +113,15 @@ export class AppointmentService {
     });
 
     if (!appointment) {
-      throw new AppError('Appointment not found', 404);
+      throw new AppError('Agendamento não encontrado', 404);
     }
 
     if (!isAdmin && appointment.clientId !== clientId) {
-      throw new AppError('You can only cancel your own appointments', 403);
+      throw new AppError('Você só pode cancelar seus próprios agendamentos', 403);
     }
 
     if (appointment.status === 'CANCELLED') {
-      throw new AppError('Appointment is already cancelled');
+      throw new AppError('Agendamento já está cancelado');
     }
 
     // Business Rule: Client can only cancel up to 2 hours before
@@ -118,7 +132,7 @@ export class AppointmentService {
       const diffHours = diffMs / (1000 * 60 * 60);
 
       if (diffHours < 2) {
-        throw new AppError('Appointments can only be cancelled up to 2 hours in advance');
+        throw new AppError('Cancelamento permitido apenas com até 2 horas de antecedência');
       }
     }
 

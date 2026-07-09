@@ -48,7 +48,7 @@ export default function AdminAppointments() {
   ];
 
   return (
-    <div className={styles.page}>
+    <main className={styles.page}>
       <div className={styles.secHead}>
         <div className={styles.secRow}>
           <div>
@@ -99,7 +99,7 @@ export default function AdminAppointments() {
                   </span>
                 </td>
                 <td>
-                  <button className={`${sharedStyles.btn} ${sharedStyles.btnOutline}`} style={{ width: 30, height: 30, padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '.75rem' }} onClick={() => setDetailId(a.id)}>
+                  <button aria-label="Ver detalhes" className={`${sharedStyles.btn} ${sharedStyles.btnOutline}`} style={{ width: 30, height: 30, padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '.75rem' }} onClick={() => setDetailId(a.id)}>
                     <i className="fa-solid fa-eye"></i>
                   </button>
                 </td>
@@ -111,10 +111,10 @@ export default function AdminAppointments() {
 
       {detailId && detail && (
         <div className={styles.overlay} onClick={() => setDetailId(null)}>
-          <div className={styles.modal} onClick={e => e.stopPropagation()}>
+          <div className={styles.modal} onClick={e => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="modalTitle">
             <div className={styles.modalHead}>
-              <div className={styles.modalTitle}>Detalhes do Agendamento</div>
-              <button className={styles.modalX} onClick={() => setDetailId(null)}><i className="fa-solid fa-xmark"></i></button>
+              <div id="modalTitle" className={styles.modalTitle}>Detalhes do Agendamento</div>
+              <button aria-label="Fechar Modal" className={styles.modalX} onClick={() => setDetailId(null)}><i className="fa-solid fa-xmark"></i></button>
             </div>
             <div className={styles.modalBody}>
               <div className={styles.bkRow}>
@@ -154,6 +154,6 @@ export default function AdminAppointments() {
           </div>
         </div>
       )}
-    </div>
+    </main>
   );
 }

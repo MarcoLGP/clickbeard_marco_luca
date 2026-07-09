@@ -5,6 +5,7 @@ export interface Specialty {
   name: string;
   createdAt: string;
   updatedAt: string;
+  isActive?: boolean;
   _count?: { barbers: number };
 }
 

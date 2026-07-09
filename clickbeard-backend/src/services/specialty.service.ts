@@ -5,7 +5,7 @@ export class SpecialtyService {
   async create(name: string) {
     const exists = await prisma.specialty.findFirst({ where: { name } });
     if (exists) {
-      throw new AppError('Specialty already exists');
+      throw new AppError('Especialidade já existe');
     }
 
     return prisma.specialty.create({
@@ -15,6 +15,7 @@ export class SpecialtyService {
 
   async list() {
     return prisma.specialty.findMany({
+      where: { isActive: true },
       include: {
         _count: { select: { barbers: true } }
       }
@@ -22,6 +23,11 @@ export class SpecialtyService {
   }
 
   async update(id: number, name: string) {
+    const exists = await prisma.specialty.findFirst({ where: { name, NOT: { id } } });
+    if (exists) {
+      throw new AppError('Especialidade já existe');
+    }
+
     return prisma.specialty.update({
       where: { id },
       data: { name }
@@ -29,8 +35,19 @@ export class SpecialtyService {
   }
 
   async delete(id: number) {
-    return prisma.specialty.delete({
-      where: { id }
+    const today = new Date();
+    const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+    await prisma.appointment.updateMany({
+      where: {
+        specialtyId: id,
+        date: { gte: todayStr },
+        status: 'CONFIRMED'
+      },
+      data: { status: 'CANCELLED' }
+    });
+    return prisma.specialty.update({
+      where: { id },
+      data: { isActive: false }
     });
   }
 }

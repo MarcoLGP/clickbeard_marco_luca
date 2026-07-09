@@ -9,6 +9,7 @@ export interface Barber {
   createdAt: string;
   updatedAt: string;
   specialties: Specialty[];
+  user?: { id: number; email: string; role: string };
   _count?: { appointments: number };
 }
 
@@ -22,6 +23,8 @@ export async function createBarber(data: {
   age: number;
   hiredAt: string;
   specialtyIds: number[];
+  email?: string;
+  password?: string;
 }): Promise<Barber> {
   const { data: res } = await api.post('/barbers', data);
   return res;

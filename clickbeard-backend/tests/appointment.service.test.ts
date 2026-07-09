@@ -5,9 +5,13 @@ import { mockPrisma } from './setup';
 const appointmentService = new AppointmentService();
 
 beforeEach(() => {
-  Object.values(mockPrisma).forEach(model =>
-    Object.values(model).forEach(fn => fn.mockReset())
-  );
+  Object.values(mockPrisma).forEach(model => {
+    if (typeof model === 'object' && model !== null) {
+      Object.values(model).forEach(fn => {
+        if (fn && typeof fn.mockReset === 'function') fn.mockReset();
+      });
+    }
+  });
 });
 
 const mockAppointment = {
@@ -51,7 +55,39 @@ describe('AppointmentService', () => {
 
     it('throws if time is outside 08:00-18:00', async () => {
       await expect(appointmentService.create(1, 1, 1, '2026-07-10', '19:00'))
-        .rejects.toThrow('Appointments must be between 08:00 and 18:00');
+        .rejects.toThrow('Agendamentos devem ser entre 08:00 e 18:00');
+    });
+
+    it('accepts appointment at 08:00 (boundary)', async () => {
+      mockPrisma.appointment.findFirst
+        .mockResolvedValueOnce(null)
+        .mockResolvedValueOnce(null);
+      mockPrisma.appointment.create.mockResolvedValue(mockAppointment as any);
+
+      const result = await appointmentService.create(1, 1, 1, '2026-07-10', '08:00');
+
+      expect(result.status).toBe('CONFIRMED');
+    });
+
+    it('accepts appointment at 18:00 (boundary)', async () => {
+      mockPrisma.appointment.findFirst
+        .mockResolvedValueOnce(null)
+        .mockResolvedValueOnce(null);
+      mockPrisma.appointment.create.mockResolvedValue(mockAppointment as any);
+
+      const result = await appointmentService.create(1, 1, 1, '2026-07-10', '18:00');
+
+      expect(result.status).toBe('CONFIRMED');
+    });
+
+    it('rejects appointment at 07:59', async () => {
+      await expect(appointmentService.create(1, 1, 1, '2026-07-10', '07:59'))
+        .rejects.toThrow('Agendamentos devem ser entre 08:00 e 18:00');
+    });
+
+    it('rejects appointment at 18:01', async () => {
+      await expect(appointmentService.create(1, 1, 1, '2026-07-10', '18:01'))
+        .rejects.toThrow('Agendamentos devem ser entre 08:00 e 18:00');
     });
   });
 
@@ -136,21 +172,21 @@ describe('AppointmentService', () => {
       mockPrisma.appointment.findUnique.mockResolvedValue(null);
 
       await expect(appointmentService.cancel(999, 1, false))
-        .rejects.toThrow('Appointment not found');
+        .rejects.toThrow('Agendamento não encontrado');
     });
 
     it('throws when trying to cancel another clients appointment', async () => {
       mockPrisma.appointment.findUnique.mockResolvedValue(mockAppointment as any);
 
       await expect(appointmentService.cancel(1, 2, false))
-        .rejects.toThrow('You can only cancel your own appointments');
+        .rejects.toThrow('Você só pode cancelar seus próprios agendamentos');
     });
 
     it('throws when appointment is already cancelled', async () => {
       mockPrisma.appointment.findUnique.mockResolvedValue({ ...mockAppointment, status: 'CANCELLED' } as any);
 
       await expect(appointmentService.cancel(1, 1, false))
-        .rejects.toThrow('Appointment is already cancelled');
+        .rejects.toThrow('Agendamento já está cancelado');
     });
 
     it('throws when trying to cancel less than 2 hours before appointment', async () => {
@@ -164,7 +200,7 @@ describe('AppointmentService', () => {
       } as any);
 
       await expect(appointmentService.cancel(1, 1, false))
-        .rejects.toThrow('Appointments can only be cancelled up to 2 hours in advance');
+        .rejects.toThrow('Cancelamento permitido apenas com até 2 horas de antecedência');
     });
   });
 });

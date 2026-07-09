@@ -87,12 +87,29 @@
   color: var(--text-muted);
 }
 
+.specActions {
+  display: flex;
+  gap: 6px;
+}
+
 .delBtn {
   width: 28px;
   height: 28px;
   font-size: .7rem;
   color: var(--rust);
   border-color: rgba(196, 92, 58, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.editBtn {
+  width: 28px;
+  height: 28px;
+  font-size: .7rem;
+  color: var(--gold);
+  border-color: rgba(201, 168, 76, 0.3);
   display: flex;
   align-items: center;
   justify-content: center;

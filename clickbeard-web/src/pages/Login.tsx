@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+import { useTheme } from '../contexts/ThemeContext';
 import { useToast } from '../contexts/ToastContext';
 import styles from './Login.module.css';
 import sharedStyles from '../styles/shared.module.css';
@@ -11,6 +12,7 @@ export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const { signIn } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const { toast } = useToast();
   const navigate = useNavigate();
 
@@ -31,16 +33,25 @@ export default function Login() {
 
 
   return (
-    <div className={`${styles.screen} ${styles.active}`}>
-      <div className={styles.loginLeft}>
-        <div className={styles.loginBrand}>
-          <img src="/clickbeard_logo.png" alt="ClickBeard" />
-          <p className={styles.loginTagline}>
-            Onde o <em>estilo</em> encontra a tradição. Agende, sente e relaxe.
-          </p>
+<div className={`${styles.screen} ${styles.active}`}>
+        <div className={styles.loginLeft}>
+          <div className={styles.loginBrand}>
+            <img src="/clickbeard_logo.png" alt="ClickBeard" />
+            <p className={styles.loginTagline}>
+              Onde o <em>estilo</em> encontra a tradição. Agende, sente e relaxe.
+            </p>
+          </div>
         </div>
-      </div>
-      <div className={styles.loginRight}>
+        <div className={styles.loginRight}>
+          <div style={{ position: 'absolute', top: 20, right: 24 }}>
+            <button aria-label="Alternar Tema" onClick={toggleTheme} style={{
+              background: 'var(--bg-raised)', border: '1px solid var(--border-color)', borderRadius: 6,
+              width: 36, height: 36, display: 'flex', alignItems: 'center', justifyContent: 'center',
+              color: 'var(--text-secondary)', cursor: 'pointer', fontSize: '1rem'
+            }}>
+              <i className={`fa-solid ${theme === 'dark' ? 'fa-sun' : 'fa-moon'}`}></i>
+            </button>
+          </div>
         <h1 className={styles.loginHeading}>Entrar</h1>
         <p className={styles.loginSub}>Acesse sua conta para gerenciar agendamentos.</p>
 
@@ -68,6 +79,14 @@ export default function Login() {
             {loading ? <i className="fa-solid fa-spinner fa-spin"></i> : null}
             Entrar <i className="fa-solid fa-arrow-right"></i>
           </button>
+          <div style={{ textAlign: 'center', marginTop: 12 }}>
+            <a href="#" onClick={(e) => { e.preventDefault(); navigate('/forgot-password'); }}
+              style={{ color: 'var(--text-muted)', fontSize: '0.85rem', textDecoration: 'none' }}
+              onMouseEnter={e => e.currentTarget.style.color = 'var(--gold)'}
+              onMouseLeave={e => e.currentTarget.style.color = 'var(--text-muted)'}>
+              Esqueci minha senha
+            </a>
+          </div>
         </form>
 
         <div className={styles.loginFooter}>

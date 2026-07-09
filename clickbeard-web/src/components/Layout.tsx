@@ -10,12 +10,18 @@ const navItems = {
     { pg: 'c-dash', icon: 'fa-house', label: 'Início', path: '/dashboard' },
     { pg: 'c-book', icon: 'fa-calendar-plus', label: 'Agendar', path: '/book' },
     { pg: 'c-appts', icon: 'fa-calendar-check', label: 'Meus Horários', path: '/appointments' },
+    { pg: 'c-settings', icon: 'fa-gear', label: 'Configurações', path: '/settings' },
+  ],
+  barber: [
+    { pg: 'b-dash', icon: 'fa-house', label: 'Início', path: '/barber' },
+    { pg: 'b-settings', icon: 'fa-gear', label: 'Configurações', path: '/settings' },
   ],
   admin: [
-    { pg: 'a-dash', icon: 'fa-chart-line', label: 'Dashboard', path: '/admin' },
+    { pg: 'a-dash', icon: 'fa-chart-line', label: 'Painel', path: '/admin' },
     { pg: 'a-appts', icon: 'fa-calendar-days', label: 'Agendamentos', path: '/admin/appointments' },
     { pg: 'a-barb', icon: 'fa-scissors', label: 'Barbeiros', path: '/admin/barbers' },
     { pg: 'a-spec', icon: 'fa-star', label: 'Especialidades', path: '/admin/specialties' },
+    { pg: 'a-settings', icon: 'fa-gear', label: 'Configurações', path: '/settings' },
   ]
 };
 
@@ -28,7 +34,8 @@ export default function Layout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const isAdmin = user?.role === 'ADMIN';
-  const navList = isAdmin ? navItems.admin : navItems.client;
+  const isBarber = user?.role === 'BARBER';
+  const navList = isAdmin ? navItems.admin : isBarber ? navItems.barber : navItems.client;
 
   function handleNav(path: string) {
     setSidebarOpen(false);
@@ -52,7 +59,7 @@ export default function Layout() {
 
       <aside className={`${styles.sidebar} ${sidebarOpen ? styles.sidebarOpen : ''}`}>
         <div className={styles.sideTop}>
-          <div className={styles.sideLogo} onClick={() => handleNav(isAdmin ? '/admin' : '/dashboard')}>
+          <div className={styles.sideLogo} onClick={() => handleNav(isAdmin ? '/admin' : isBarber ? '/barber' : '/dashboard')}>
             <img src="/clickbeard_logo.png" alt="CB" />
             <div className={styles.sideLogoText}>
               CLICK<span>BEARD</span>
@@ -61,7 +68,7 @@ export default function Layout() {
         </div>
 
         <nav className={styles.sideNav}>
-          <div className={styles.sideLabel}>{isAdmin ? 'Painel' : 'Menu'}</div>
+          <div className={styles.sideLabel}>{isAdmin ? 'Painel' : isBarber ? 'Painel' : 'Menu'}</div>
           {navList.map(item => {
             const isActive = location.pathname === item.path;
             return (
@@ -83,15 +90,15 @@ export default function Layout() {
             <div className={styles.sideUserAv}>{initials}</div>
             <div className={styles.sideUserInfo}>
               <div className={styles.sideUserName}>{user?.name}</div>
-              <div className={styles.sideUserRole}>{isAdmin ? 'Administrador' : 'Cliente'}</div>
+              <div className={styles.sideUserRole}>{isAdmin ? 'Administrador' : isBarber ? 'Barbeiro' : 'Cliente'}</div>
             </div>
           </div>
           
           <div className={styles.sideActions}>
-            <button onClick={toggleTheme} className={`${styles.sideActionBtn} ${styles.themeBtn}`}>
+            <button aria-label="Alternar Tema" onClick={toggleTheme} className={`${styles.sideActionBtn} ${styles.themeBtn}`}>
               <i className={`fa-solid ${theme === 'dark' ? 'fa-sun' : 'fa-moon'}`}></i>
             </button>
-            <button onClick={handleLogout} className={`${styles.sideActionBtn} ${styles.logoutBtn}`}>
+            <button aria-label="Sair" onClick={handleLogout} className={`${styles.sideActionBtn} ${styles.logoutBtn}`}>
               <i className="fa-solid fa-right-from-bracket"></i>
             </button>
           </div>
@@ -102,6 +109,7 @@ export default function Layout() {
         <header className={styles.topbar}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
             <button 
+              aria-label="Menu"
               onClick={() => setSidebarOpen(true)}
               style={{ width: 34, height: 34, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'transparent', border: '1px solid var(--border-color)', borderRadius: 6, color: 'var(--text-secondary)', cursor: 'pointer' }}
             >

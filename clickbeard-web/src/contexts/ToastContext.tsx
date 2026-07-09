@@ -41,7 +41,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={{ toast: addToast }}>
       {children}
-      <div id={styles.toasts}>
+      <div id={styles.toasts} aria-live="polite">
         {toasts.map(t => {
           const typeClass = t.type === 'ok' ? styles.toastOk : t.type === 'err' ? styles.toastErr : t.type === 'warn' ? styles.toastWarn : styles.toastInfo;
           return (

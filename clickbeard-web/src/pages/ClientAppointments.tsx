@@ -64,7 +64,7 @@ export default function ClientAppointments() {
   }
 
   return (
-    <div className={styles.page}>
+    <main className={styles.page}>
       <div className={styles.secHead}>
         <div className={styles.secRow}>
           <div>
@@ -128,6 +128,6 @@ export default function ClientAppointments() {
           );
         })}
       </div>
-    </div>
+    </main>
   );
 }

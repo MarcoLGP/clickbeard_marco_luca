@@ -13,7 +13,7 @@ export function errorMiddleware(err: Error, req: Request, res: Response, next: N
 
   res.status(500).json({
     status: 'error',
-    message: 'Internal server error',
+    message: 'Erro interno do servidor',
   });
 }
 

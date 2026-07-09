@@ -7,7 +7,7 @@ interface User {
   id: number;
   name: string;
   email: string;
-  role: 'CLIENT' | 'ADMIN';
+  role: 'CLIENT' | 'ADMIN' | 'BARBER';
 }
 
 interface AuthContextData {
@@ -29,13 +29,14 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const signIn = async (email: string, password: string) => {
     const response = await api.post('/auth/login', { email, password });
     const { user } = response.data;
-    
-    // We only store the user info in localStorage, the tokens are in HttpOnly cookies!
+
     localStorage.setItem('@ClickBeard:user', JSON.stringify(user));
     setUser(user);
-    
+
     if (user.role === 'ADMIN') {
       navigate('/admin');
+    } else if (user.role === 'BARBER') {
+      navigate('/barber');
     } else {
       navigate('/dashboard');
     }

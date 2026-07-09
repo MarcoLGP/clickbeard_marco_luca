@@ -42,11 +42,21 @@ O servidor estará operando na porta configurada (padrão: 3333).
 
 ## Testes Unitários
 
-O projeto possui uma suíte extensa de testes automatizados utilizando o Vitest. Os testes validam isoladamente os fluxos de criação de agendamento, restrições de horários e regras de cancelamento.
+O projeto possui **54 testes automatizados** utilizando o Vitest, cobrindo todos os services. Os testes validam isoladamente:
+
+- **Auth**: Registro, login, refresh (com token expirado), logout, alteração de senha, solicitação de recuperação de senha (forgotPassword) e redefinição de senha (resetPassword) com validação de token inválido, já utilizado e expirado.
+- **Barbeiros**: Criação (com e sem criação de usuário vinculado), validação de e-mail duplicado, listagem (apenas ativos), atualização parcial com validação de especialidades, soft-delete com cancelamento de agendamentos futuros.
+- **Agendamentos**: Criação com validação de horário (08:00–18:00, com testes de contorno), conflitos de cliente e barbeiro, cancelamento com regra de 2h de antecedência e permissões de admin.
+- **Especialidades**: Criação, listagem (apenas ativas), atualização com prevenção de duplicidade e soft-delete com cancelamento de agendamentos futuros.
 
 Para executar a suite de testes:
 ```bash
 npm run test
+```
+
+Para executar em modo watch (desenvolvimento):
+```bash
+npm run test:watch
 ```
 
 ## Build para Produção

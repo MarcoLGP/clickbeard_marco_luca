@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import { AuthService } from '../services/auth.service';
+import { AuthRequest } from '../types';
 
 const authService = new AuthService();
 
@@ -61,7 +62,7 @@ export class AuthController {
       const { refreshToken } = req.cookies;
       
       if (!refreshToken) {
-        res.status(401).json({ message: 'Refresh token not found' });
+        res.status(401).json({ message: 'Token de atualização não encontrado' });
         return;
       }
 
@@ -99,6 +100,37 @@ export class AuthController {
       res.clearCookie('refreshToken', { path: '/api/auth/refresh' });
       
       res.status(204).send();
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  async changePassword(req: AuthRequest, res: Response, next: NextFunction) {
+    try {
+      const { currentPassword, newPassword } = req.body;
+      await authService.changePassword(req.user!.id, currentPassword, newPassword);
+      res.json({ message: 'Senha alterada com sucesso' });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  async forgotPassword(req: Request, res: Response, next: NextFunction) {
+    try {
+      const { email } = req.body;
+      process.stdout.write(`[RECUPERAÇÃO] Solicitação para: ${email}\n`);
+      await authService.forgotPassword(email);
+      res.json({ message: 'Se o e-mail existir, você receberá um link de recuperação' });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  async resetPassword(req: Request, res: Response, next: NextFunction) {
+    try {
+      const { token, newPassword } = req.body;
+      await authService.resetPassword(token, newPassword);
+      res.json({ message: 'Senha redefinida com sucesso' });
     } catch (err) {
       next(err);
     }
