@@ -173,6 +173,25 @@ export class AuthService {
     process.stdout.write(footer + '\n\n');
   }
 
+  async validateResetToken(token: string) {
+    const record = await prisma.resetToken.findUnique({ where: { token } });
+
+    if (!record) {
+      return { valid: false, reason: 'Token de recuperação inválido' };
+    }
+
+    if (record.used) {
+      return { valid: false, reason: 'Token de recuperação já foi utilizado' };
+    }
+
+    if (new Date() > record.expiresAt) {
+      await prisma.resetToken.update({ where: { id: record.id }, data: { used: true } });
+      return { valid: false, reason: 'Token de recuperação expirado' };
+    }
+
+    return { valid: true };
+  }
+
   async resetPassword(token: string, newPassword: string) {
     const record = await prisma.resetToken.findUnique({ where: { token } });
 

@@ -32,12 +32,17 @@ const resetPasswordSchema = z.object({
   newPassword: z.string().min(6, 'Nova senha deve ter pelo menos 6 caracteres')
 });
 
+const validateTokenSchema = z.object({
+  token: z.string().min(1, 'Token é obrigatório')
+});
+
 // Binding methods to preserve 'this' if needed
 authRoutes.post('/register', validateRequest(registerSchema), authController.register.bind(authController));
 authRoutes.post('/login', validateRequest(loginSchema), authController.login.bind(authController));
 authRoutes.post('/refresh', authController.refresh.bind(authController));
 authRoutes.patch('/password', authMiddleware, validateRequest(changePasswordSchema), authController.changePassword.bind(authController));
 authRoutes.post('/forgot-password', validateRequest(forgotPasswordSchema), authController.forgotPassword.bind(authController));
+authRoutes.post('/validate-reset-token', validateRequest(validateTokenSchema), authController.validateResetToken.bind(authController));
 authRoutes.post('/reset-password', validateRequest(resetPasswordSchema), authController.resetPassword.bind(authController));
 authRoutes.post('/logout', authController.logout.bind(authController));
 

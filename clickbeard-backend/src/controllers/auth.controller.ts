@@ -126,6 +126,16 @@ export class AuthController {
     }
   }
 
+  async validateResetToken(req: Request, res: Response, next: NextFunction) {
+    try {
+      const { token } = req.body;
+      const result = await authService.validateResetToken(token);
+      res.json(result);
+    } catch (err) {
+      next(err);
+    }
+  }
+
   async resetPassword(req: Request, res: Response, next: NextFunction) {
     try {
       const { token, newPassword } = req.body;
