@@ -185,6 +185,14 @@
   padding: 12px 0;
 }
 
+/* Skeleton sizes */
+.skStat { width: 60px; height: 32px; margin-bottom: 8px; }
+.skMini48 { width: 48px; height: 48px; border-radius: 6px; }
+.skW100H14Mb6 { width: 100px; height: 14px; margin-bottom: 6px; }
+.skW150H12 { width: 150px; height: 12px; }
+.skW70H32Br6 { width: 70px; height: 32px; border-radius: 6px; }
+.skW120H12 { width: 120px; height: 12px; }
+
 /* Skeleton Loading */
 .skeleton {
   background: var(--bg-hover);

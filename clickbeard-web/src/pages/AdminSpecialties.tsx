@@ -100,22 +100,22 @@ export default function AdminSpecialties() {
       <div className={styles.tblWrap}>
         {loading ? (
           Array.from({ length: 4 }).map((_, i) => (
-             <div key={i} className={styles.specItem}>
-                <div className={styles.specLeft}>
-                   <div className={styles.skeleton} style={{ width: 36, height: 36, borderRadius: 8 }} />
-                   <div>
-                      <div className={styles.skeleton} style={{ width: 120, height: 14, marginBottom: 4 }} />
-                      <div className={styles.skeleton} style={{ width: 80, height: 10 }} />
-                   </div>
-                </div>
-                <div className={styles.skeleton} style={{ width: 28, height: 28, borderRadius: 6 }} />
-             </div>
+              <div key={i} className={styles.specItem}>
+                 <div className={styles.specLeft}>
+                    <div className={`${styles.skeleton} ${styles.skIcon}`} />
+                    <div>
+                       <div className={`${styles.skeleton} ${styles.skW120H14Mb4}`} />
+                       <div className={`${styles.skeleton} ${styles.skW80H10}`} />
+                    </div>
+                 </div>
+                 <div className={`${styles.skeleton} ${styles.skActionBtn}`} />
+              </div>
           ))
         ) : specialties.length === 0 ? (
-          <div className={styles.emptyState}>
-            <i className="fa-solid fa-star" style={{ fontSize: '2.4rem', color: 'var(--smoke)', marginBottom: 12, display: 'block' }}></i>
-            <h3 style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 4 }}>Nenhuma especialidade</h3>
-            <p style={{ fontSize: '.82rem' }}>Adicione serviços para oferecer.</p>
+          <div className={sharedStyles.empty}>
+            <i className="fa-solid fa-star"></i>
+            <h3>Nenhuma especialidade</h3>
+            <p>Adicione serviços para oferecer.</p>
           </div>
         ) : specialties.map(s => {
           const bc = barberCount(s.id);

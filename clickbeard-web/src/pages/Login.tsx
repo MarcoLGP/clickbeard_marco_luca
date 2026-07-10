@@ -43,13 +43,9 @@ export default function Login() {
           </div>
         </div>
         <div className={styles.loginRight}>
-          <div style={{ position: 'absolute', top: 20, right: 24 }}>
-            <button aria-label="Alternar Tema" onClick={toggleTheme} style={{
-              background: 'var(--bg-raised)', border: '1px solid var(--border-color)', borderRadius: 6,
-              width: 36, height: 36, display: 'flex', alignItems: 'center', justifyContent: 'center',
-              color: 'var(--text-secondary)', cursor: 'pointer', fontSize: '1rem'
-            }}>
-              <i className={`fa-solid ${theme === 'dark' ? 'fa-sun' : 'fa-moon'}`}></i>
+          <div className={styles.themeWrap}>
+            <button aria-label="Alternar Tema" onClick={toggleTheme} className={styles.themeBtn}>
+              <i className={`fa-solid ${theme === 'dark' ? 'fa-lightbulb' : 'fa-moon'}`}></i>
             </button>
           </div>
         <h1 className={styles.loginHeading}>Entrar</h1>
@@ -63,27 +59,21 @@ export default function Login() {
           </div>
           <div className={sharedStyles.field}>
             <label>Senha</label>
-            <div className="password-input-wrapper" style={{ position: 'relative' }}>
+            <div className={sharedStyles.inputWrapper}>
               <input type={showPassword ? "text" : "password"} value={password} onChange={e => setPassword(e.target.value)}
-                placeholder="••••••••" required style={{ paddingRight: '40px' }} />
-              <button type="button" onClick={() => setShowPassword(!showPassword)} style={{
-                position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)',
-                background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer',
-                fontSize: '1rem', padding: '4px'
-              }}>
+                placeholder="••••••••" required className={sharedStyles.passwordInput} />
+              <button type="button" onClick={() => setShowPassword(!showPassword)} className={sharedStyles.passwordToggle}>
                 <i className={`fa-regular ${showPassword ? 'fa-eye-slash' : 'fa-eye'}`}></i>
               </button>
             </div>
           </div>
-          <button type="submit" className={`${sharedStyles.btn} ${sharedStyles.btnGold}`} style={{ width: '100%' }} disabled={loading}>
+          <button type="submit" className={`${sharedStyles.btn} ${sharedStyles.btnGold} ${sharedStyles.btnFull}`} disabled={loading}>
             {loading ? <i className="fa-solid fa-spinner fa-spin"></i> : null}
             Entrar <i className="fa-solid fa-arrow-right"></i>
           </button>
-          <div style={{ textAlign: 'center', marginTop: 12 }}>
+          <div className={sharedStyles.forgotWrap}>
             <a href="#" onClick={(e) => { e.preventDefault(); navigate('/forgot-password'); }}
-              style={{ color: 'var(--text-muted)', fontSize: '0.85rem', textDecoration: 'none' }}
-              onMouseEnter={e => e.currentTarget.style.color = 'var(--gold)'}
-              onMouseLeave={e => e.currentTarget.style.color = 'var(--text-muted)'}>
+              className={sharedStyles.forgotLink}>
               Esqueci minha senha
             </a>
           </div>

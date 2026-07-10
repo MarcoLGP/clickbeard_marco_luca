@@ -171,7 +171,7 @@ export default function ClientBook() {
         {[1, 2, 3, 4].map((s, i) => (
           <span key={s} className={styles.wizStep}>
             <span className={`${styles.wizCircle} ${step > s ? styles.wizCircleDone : step === s ? styles.wizCircleActive : styles.wizCircleWait}`}>
-              {step > s ? <i className="fa-solid fa-check" style={{ fontSize: '.6rem' }}></i> : s}
+              {step > s ? <i className="fa-solid fa-check"></i> : s}
             </span>
             <span className={`${styles.wizTxt} ${step > s ? styles.wizTxtDone : step === s ? styles.wizTxtActive : styles.wizTxtWait}`}>
               {['Serviço', 'Barbeiro', 'Horário', 'Confirmar'][s - 1]}
@@ -192,8 +192,8 @@ export default function ClientBook() {
             <div className={styles.specGrid}>
               {Array.from({ length: 4 }).map((_, i) => (
                  <div key={i} className={styles.specCard}>
-                   <div className={styles.skeleton} style={{ width: 44, height: 44, margin: '0 auto 10px', borderRadius: 10 }} />
-                   <div className={styles.skeleton} style={{ width: 80, height: 14, margin: '0 auto' }} />
+                  <div className={`${styles.skeleton} ${styles.skSpecIcon}`} />
+                  <div className={`${styles.skeleton} ${styles.skSpecName}`} />
                  </div>
               ))}
             </div>
@@ -213,7 +213,7 @@ export default function ClientBook() {
             </div>
           )}
 
-          <div className={styles.wizFoot} style={{ justifyContent: 'flex-end' }}>
+           <div className={`${styles.wizFoot} ${styles.wizFootEnd}`}>
             <button className={`${sharedStyles.btn} ${sharedStyles.btnGold} ${sharedStyles.btnSm}`} onClick={() => wizGo(2)} disabled={!selSpec}>
               Próximo <i className="fa-solid fa-arrow-right"></i>
             </button>
@@ -271,25 +271,18 @@ export default function ClientBook() {
               <div className={styles.calGrid}>
                 {calData.map(c => {
                   if (c.type === 'header') {
-                    return <div key={c.id} style={{ textAlign: 'center', fontSize: '.65rem', fontWeight: 700, color: 'var(--text-muted)', padding: '6px 0', textTransform: 'uppercase', letterSpacing: '.5px' }}>{c.content}</div>;
+                    return <div key={c.id} className={styles.calDayHeader}>{c.content}</div>;
                   }
                   if (c.type === 'empty') {
-                    return <div key={c.id} style={{ cursor: 'default' }}></div>;
+                    return <div key={c.id} className={styles.calDayEmpty}></div>;
                   }
                   
-                  let cellStyle: React.CSSProperties = { textAlign: 'center', padding: '9px 2px', borderRadius: 5, fontSize: '.85rem', cursor: 'pointer', transition: '.15s', color: 'var(--text-secondary)' };
-                  if (c.isPast) {
-                    cellStyle = { ...cellStyle, color: 'var(--smoke)', opacity: 0.4, cursor: 'not-allowed' };
-                  } else if (c.isSel) {
-                    cellStyle = { ...cellStyle, background: 'var(--gold)', color: 'var(--noir)', fontWeight: 700 };
-                  } else if (c.isToday) {
-                    cellStyle = { ...cellStyle, color: 'var(--gold)', fontWeight: 700 };
-                  }
+                  const cellCls = `${styles.calCell}${c.isPast ? ` ${styles.calCellPast}` : ''}${c.isSel ? ` ${styles.calCellSel}` : ''}${c.isToday && !c.isSel ? ` ${styles.calCellToday}` : ''}`;
 
                   return (
                     <div 
                       key={c.id} 
-                      style={cellStyle}
+                      className={cellCls}
                       onClick={() => !c.isPast && c.ds && (window as any).pickDate(c.ds)}
                       onMouseEnter={(e) => { if (!c.isPast && !c.isSel) e.currentTarget.style.background = 'var(--bg-hover)'; }}
                       onMouseLeave={(e) => { if (!c.isPast && !c.isSel) e.currentTarget.style.background = 'transparent'; }}
@@ -322,7 +315,7 @@ export default function ClientBook() {
                             </div>
                           );
                         }) : (
-                          <p style={{ fontSize: '.82rem', color: 'var(--text-muted)', gridColumn: '1 / -1', textAlign: 'center', padding: 20 }}>
+                          <p className={styles.emptyAvailable}>
                             Nenhum horário disponível.
                           </p>
                         )}
@@ -388,9 +381,9 @@ export default function ClientBook() {
         <div className={styles.wizPanel}>
           <div className={styles.bkOk}>
             <div className={styles.bkOkIcon}><i className="fa-solid fa-check"></i></div>
-            <h2 className={styles.panelTitle} style={{ marginBottom: 6 }}>Agendamento Confirmado!</h2>
-            <p className={styles.panelSub} style={{ marginBottom: 24 }}>Seu horário foi reservado. Prepare-se para ficar no estilo!</p>
-            <div style={{ display: 'flex', gap: 10, justifyContent: 'center' }}>
+            <h2 className={`${styles.panelTitle} ${styles.bkOkTitle}`}>Agendamento Confirmado!</h2>
+            <p className={styles.panelSub}>Seu horário foi reservado. Prepare-se para ficar no estilo!</p>
+            <div className={styles.bkOkActions}>
               <button className={`${sharedStyles.btn} ${sharedStyles.btnOutline} ${sharedStyles.btnSm}`} onClick={() => window.location.href = '/appointments'}>
                 <i className="fa-solid fa-calendar-check"></i> Ver Horários
               </button>

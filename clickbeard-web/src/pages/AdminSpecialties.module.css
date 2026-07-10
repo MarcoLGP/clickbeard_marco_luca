@@ -186,6 +186,12 @@
   background: rgba(0, 0, 0, 0.1);
 }
 
+/* Skeleton sizes */
+.skIcon { width: 36px; height: 36px; border-radius: 8px; }
+.skW120H14Mb4 { width: 120px; height: 14px; margin-bottom: 4px; }
+.skW80H10 { width: 80px; height: 10px; }
+.skActionBtn { width: 28px; height: 28px; border-radius: 6px; }
+
 /* Skeleton Loading */
 .skeleton {
   background: var(--bg-hover);

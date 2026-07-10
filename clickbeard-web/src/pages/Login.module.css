@@ -88,6 +88,12 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
+.themeWrap { position: absolute; top: 20px; right: 24px; }
+.themeBtn {
+  background: var(--bg-raised); border: 1px solid var(--border-color); border-radius: 6px;
+  width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
+  color: var(--text-secondary); cursor: pointer; font-size: 1rem;
+}
 @media (max-width: 900px) {
   .loginLeft { display: none; }
   .loginRight { max-width: 100%; padding: 40px 24px; }

@@ -81,10 +81,10 @@ export default function ClientAppointments() {
         {loading ? (
           Array.from({ length: 3 }).map((_, i) => (
             <div key={i} className={styles.apptRow}>
-              <div className={styles.skeleton} style={{ width: 54, height: 54, borderRadius: 8 }} />
+              <div className={`${styles.skeleton} ${styles.skAvatar54}`} />
               <div className={styles.apptInfo}>
-                <div className={styles.skeleton} style={{ width: 120, height: 16, marginBottom: 8 }} />
-                <div className={styles.skeleton} style={{ width: 180, height: 12 }} />
+                <div className={`${styles.skeleton} ${styles.skW120H16Mb8}`} />
+                <div className={`${styles.skeleton} ${styles.skW180H12}`} />
               </div>
             </div>
           ))
@@ -113,13 +113,13 @@ export default function ClientAppointments() {
                 </div>
                 <div className={styles.apptDet}>
                   <i className="fa-solid fa-scissors"></i> {a.barber.name}
-                  &nbsp; <i className="fa-regular fa-clock" style={{ marginLeft: 6 }}></i> {a.time}
+                  &nbsp;                   <i className="fa-regular fa-clock"></i> {a.time}
                   &nbsp; — {formatDate(a.date)}
                 </div>
               </div>
               <div className={styles.apptEnd}>
                 {canC && (
-                  <button className={`${sharedStyles.btn} ${sharedStyles.btnRed} ${sharedStyles.btnSm}`} onClick={() => handleCancel(a.id)} style={{ padding: '6px 12px', fontSize: '.75rem' }}>
+                  <button className={`${sharedStyles.btn} ${sharedStyles.btnRed} ${styles.cancelBtn}`} onClick={() => handleCancel(a.id)}>
                     <i className="fa-solid fa-xmark"></i> Cancelar
                   </button>
                 )}

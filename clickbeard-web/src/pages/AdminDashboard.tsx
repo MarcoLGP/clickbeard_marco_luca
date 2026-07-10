@@ -49,7 +49,7 @@ export default function AdminDashboard() {
         <div className={styles.statCard}>
           <div className={`${styles.statLine} ${styles.statLineGold}`}></div>
           {loading ? (
-             <div className={styles.skeleton} style={{ width: 60, height: 32, marginBottom: 8 }} />
+              <div className={`${styles.skeleton} ${styles.skStat}`} />
           ) : (
              <div className={styles.statVal}>{todayAppts.length}</div>
           )}
@@ -58,7 +58,7 @@ export default function AdminDashboard() {
         <div className={styles.statCard}>
           <div className={`${styles.statLine} ${styles.statLineSky}`}></div>
           {loading ? (
-             <div className={styles.skeleton} style={{ width: 60, height: 32, marginBottom: 8 }} />
+              <div className={`${styles.skeleton} ${styles.skStat}`} />
           ) : (
              <div className={styles.statVal}>{clients}</div>
           )}
@@ -67,7 +67,7 @@ export default function AdminDashboard() {
         <div className={styles.statCard}>
           <div className={`${styles.statLine} ${styles.statLineEmerald}`}></div>
           {loading ? (
-             <div className={styles.skeleton} style={{ width: 60, height: 32, marginBottom: 8 }} />
+              <div className={`${styles.skeleton} ${styles.skStat}`} />
           ) : (
              <div className={styles.statVal}>{barbers.length}</div>
           )}
@@ -76,7 +76,7 @@ export default function AdminDashboard() {
         <div className={styles.statCard}>
           <div className={`${styles.statLine} ${styles.statLineRust}`}></div>
           {loading ? (
-             <div className={styles.skeleton} style={{ width: 60, height: 32, marginBottom: 8 }} />
+              <div className={`${styles.skeleton} ${styles.skStat}`} />
           ) : (
              <div className={styles.statVal}>{occ}%</div>
           )}
@@ -95,10 +95,10 @@ export default function AdminDashboard() {
           {loading ? (
              Array.from({ length: 3 }).map((_, i) => (
                 <div key={i} className={styles.apptMini}>
-                  <div className={styles.skeleton} style={{ width: 48, height: 48, borderRadius: 6 }} />
+                   <div className={`${styles.skeleton} ${styles.skMini48}`} />
                   <div className={styles.apptInfo}>
-                    <div className={styles.skeleton} style={{ width: 100, height: 14, marginBottom: 6 }} />
-                    <div className={styles.skeleton} style={{ width: 150, height: 12 }} />
+                    <div className={`${styles.skeleton} ${styles.skW100H14Mb6}`} />
+                    <div className={`${styles.skeleton} ${styles.skW150H12}`} />
                   </div>
                 </div>
              ))
@@ -129,10 +129,10 @@ export default function AdminDashboard() {
           {loading ? (
              Array.from({ length: 3 }).map((_, i) => (
                 <div key={i} className={styles.apptMini}>
-                  <div className={styles.skeleton} style={{ width: 70, height: 32, borderRadius: 6 }} />
+                  <div className={`${styles.skeleton} ${styles.skW70H32Br6}`} />
                   <div className={styles.apptInfo}>
-                    <div className={styles.skeleton} style={{ width: 100, height: 14, marginBottom: 6 }} />
-                    <div className={styles.skeleton} style={{ width: 120, height: 12 }} />
+                    <div className={`${styles.skeleton} ${styles.skW100H14Mb6}`} />
+                    <div className={`${styles.skeleton} ${styles.skW120H12}`} />
                   </div>
                 </div>
              ))

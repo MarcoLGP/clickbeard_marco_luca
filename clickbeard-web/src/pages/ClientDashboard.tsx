@@ -95,10 +95,10 @@ export default function ClientDashboard() {
           </div>
           {loading ? (
             <div className={styles.apptMini}>
-              <div className={styles.skeleton} style={{ width: 48, height: 48, borderRadius: 6 }} />
+              <div className={`${styles.skeleton} ${styles.skMini48}`} />
               <div className={styles.apptInfo}>
-                <div className={styles.skeleton} style={{ width: 120, height: 16, marginBottom: 8 }} />
-                <div className={styles.skeleton} style={{ width: 80, height: 12 }} />
+                <div className={`${styles.skeleton} ${styles.skW120H16Mb8}`} />
+                <div className={`${styles.skeleton} ${styles.skW80H12}`} />
               </div>
             </div>
           ) : nextAppt ? (
@@ -111,7 +111,7 @@ export default function ClientDashboard() {
                 <div className={styles.apptInfo}>
                   <div className={styles.apptSpec}>{nextAppt.specialty.name}</div>
                   <div className={styles.apptBarber}>
-                    <i className="fa-solid fa-scissors" style={{ marginRight: 3 }}></i> {nextAppt.barber.name}
+                    <i className="fa-solid fa-scissors"></i> {nextAppt.barber.name}
                   </div>
                 </div>
                 <span className={`${sharedStyles.tag} ${sharedStyles.tagOk}`}>Confirmado</span>
@@ -141,10 +141,10 @@ export default function ClientDashboard() {
           {loading ? (
             Array.from({ length: 4 }).map((_, i) => (
               <div key={i} className={styles.barberMini}>
-                <div className={styles.skeleton} style={{ width: 36, height: 36, borderRadius: '50%' }} />
+                <div className={`${styles.skeleton} ${styles.skAvatar36}`} />
                 <div>
-                  <div className={styles.skeleton} style={{ width: 100, height: 14, marginBottom: 4 }} />
-                  <div className={styles.skeleton} style={{ width: 60, height: 10 }} />
+                  <div className={`${styles.skeleton} ${styles.skW100H14Mb4}`} />
+                  <div className={`${styles.skeleton} ${styles.skW60H10}`} />
                 </div>
               </div>
             ))

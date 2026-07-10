@@ -74,8 +74,8 @@ export default function BarberDashboard() {
   if (loading) {
     return (
       <div className={styles.page}>
-        <div className={styles.skeleton} style={{ width: '60%', height: 32, marginBottom: 24 }} />
-        <div className={styles.skeleton} style={{ width: '100%', height: 200 }} />
+        <div className={`${styles.skeleton} ${styles.skTitle}`} />
+        <div className={`${styles.skeleton} ${styles.skBody}`} />
       </div>
     );
   }
@@ -113,7 +113,7 @@ export default function BarberDashboard() {
               <div className={styles.apptInfo}>
                 <div className={styles.apptSpec}>{a.specialty.name}</div>
                 <div className={styles.apptClient}>
-                  <i className="fa-solid fa-user" style={{ marginRight: 4 }}></i>
+                  <i className="fa-solid fa-user"></i>
                   {a.client?.name || 'Cliente'}
                 </div>
               </div>

@@ -77,12 +77,12 @@ export default function AdminAppointments() {
             {loading ? (
                Array.from({ length: 5 }).map((_, i) => (
                  <tr key={i}>
-                   <td><div className={styles.skeleton} style={{ width: 80, height: 16 }} /></td>
-                   <td><div className={styles.skeleton} style={{ width: 120, height: 16 }} /></td>
-                   <td><div className={styles.skeleton} style={{ width: 100, height: 16 }} /></td>
-                   <td><div className={styles.skeleton} style={{ width: 100, height: 16 }} /></td>
-                   <td><div className={styles.skeleton} style={{ width: 80, height: 24, borderRadius: 12 }} /></td>
-                   <td><div className={styles.skeleton} style={{ width: 30, height: 30, borderRadius: 6 }} /></td>
+                   <td><div className={`${styles.skeleton} ${styles.skW80H16}`} /></td>
+                   <td><div className={`${styles.skeleton} ${styles.skW120H16}`} /></td>
+                   <td><div className={`${styles.skeleton} ${styles.skW100H16}`} /></td>
+                   <td><div className={`${styles.skeleton} ${styles.skW100H16}`} /></td>
+                   <td><div className={`${styles.skeleton} ${styles.skW80H24Br12}`} /></td>
+                   <td><div className={`${styles.skeleton} ${styles.skW30H30Br6}`} /></td>
                  </tr>
                ))
             ) : filtered.length === 0 ? (
@@ -99,7 +99,7 @@ export default function AdminAppointments() {
                   </span>
                 </td>
                 <td>
-                  <button aria-label="Ver detalhes" className={`${sharedStyles.btn} ${sharedStyles.btnOutline}`} style={{ width: 30, height: 30, padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '.75rem' }} onClick={() => setDetailId(a.id)}>
+                  <button aria-label="Ver detalhes" className={`${sharedStyles.btn} ${styles.detailBtn} ${sharedStyles.btnOutline}`} onClick={() => setDetailId(a.id)}>
                     <i className="fa-solid fa-eye"></i>
                   </button>
                 </td>
@@ -143,7 +143,7 @@ export default function AdminAppointments() {
               </div>
               <div className={styles.bkRow}>
                 <span className={styles.bkLbl}><i className="fa-solid fa-circle"></i> Status</span>
-                <span className={`${sharedStyles.tag} ${detail.status === 'CONFIRMED' ? sharedStyles.tagOk : sharedStyles.tagCancel}`} style={{ fontSize: '.78rem' }}>
+                <span className={`${sharedStyles.tag} ${styles.modalStatus} ${detail.status === 'CONFIRMED' ? sharedStyles.tagOk : sharedStyles.tagCancel}`}>
                   {detail.status === 'CONFIRMED' ? 'Confirmado' : 'Cancelado'}
                 </span>
               </div>

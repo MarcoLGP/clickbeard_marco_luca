@@ -75,8 +75,7 @@ export default function Layout() {
               <button 
                 key={item.pg} 
                 onClick={() => handleNav(item.path)}
-                className={`${styles.navLink} ${isActive ? styles.navLinkOn : ''}`}
-                style={{ border: 'none', background: isActive ? '' : 'transparent', width: '100%', textAlign: 'left', fontFamily: 'inherit' }}
+                className={`${styles.navLink} ${styles.navBtn} ${isActive ? `${styles.navLinkOn} ${styles.navBtnActive}` : ''}`}
               >
                 <i className={`fa-solid ${item.icon}`}></i>
                 <span>{item.label}</span>
@@ -96,7 +95,7 @@ export default function Layout() {
           
           <div className={styles.sideActions}>
             <button aria-label="Alternar Tema" onClick={toggleTheme} className={`${styles.sideActionBtn} ${styles.themeBtn}`}>
-              <i className={`fa-solid ${theme === 'dark' ? 'fa-sun' : 'fa-moon'}`}></i>
+              <i className={`fa-solid ${theme === 'dark' ? 'fa-lightbulb' : 'fa-moon'}`}></i>
             </button>
             <button aria-label="Sair" onClick={handleLogout} className={`${styles.sideActionBtn} ${styles.logoutBtn}`}>
               <i className="fa-solid fa-right-from-bracket"></i>
@@ -107,11 +106,11 @@ export default function Layout() {
 
       <div className={styles.appBody}>
         <header className={styles.topbar}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+          <div className={styles.topbarLeft}>
             <button 
               aria-label="Menu"
               onClick={() => setSidebarOpen(true)}
-              style={{ width: 34, height: 34, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'transparent', border: '1px solid var(--border-color)', borderRadius: 6, color: 'var(--text-secondary)', cursor: 'pointer' }}
+              className={styles.menuBtn}
             >
               <i className="fa-solid fa-bars"></i>
             </button>

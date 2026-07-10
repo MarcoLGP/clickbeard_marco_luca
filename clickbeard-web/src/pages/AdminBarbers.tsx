@@ -101,15 +101,15 @@ export default function AdminBarbers() {
         {loading ? (
           Array.from({ length: 4 }).map((_, i) => (
              <div key={i} className={styles.card}>
-                <div className={styles.cardTop}>
-                   <div className={styles.skeleton} style={{ width: 44, height: 44, borderRadius: '50%' }} />
-                   <div>
-                      <div className={styles.skeleton} style={{ width: 100, height: 16, marginBottom: 6 }} />
-                      <div className={styles.skeleton} style={{ width: 140, height: 12 }} />
-                   </div>
-                </div>
-                <div className={styles.skeleton} style={{ width: '100%', height: 24, borderRadius: 12, marginBottom: 12 }} />
-                <div className={styles.skeleton} style={{ width: 80, height: 14 }} />
+                 <div className={styles.cardTop}>
+                    <div className={`${styles.skeleton} ${styles.skAvatar44}`} />
+                    <div>
+                       <div className={`${styles.skeleton} ${styles.skW100H16Mb6}`} />
+                       <div className={`${styles.skeleton} ${styles.skW140H12}`} />
+                    </div>
+                 </div>
+                 <div className={`${styles.skeleton} ${styles.skTagBar}`} />
+                 <div className={`${styles.skeleton} ${styles.skW80H14}`} />
              </div>
           ))
         ) : barbers.map(b => {

@@ -40,13 +40,18 @@
   height: 100%;
   transition: width 0.3s ease, background 0.3s ease;
 }
+.strengthWeak { width: 33%; background: var(--rust); }
+.strengthMed { width: 66%; background: var(--gold); }
+.strengthStrong { width: 100%; background: var(--emerald); }
 
 .strengthText {
   font-size: 0.7rem;
-  color: var(--text-muted);
   margin-top: 4px;
   text-align: right;
 }
+.strengthTextWeak { color: var(--rust); }
+.strengthTextMed { color: var(--gold); }
+.strengthTextStrong { color: var(--emerald); }
 
 .loginFooter {
   text-align: center;

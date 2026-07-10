@@ -63,4 +63,21 @@
 .secTitle { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 600; color: var(--text-primary); }
 .secSub { font-size: .85rem; color: var(--text-muted); margin-top: 2px; }
 
+.inputWrapper { position: relative; }
+.passwordInput { padding-right: 40px; }
+.passwordToggle {
+  position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; color: var(--text-muted); cursor: pointer;
+  font-size: 1rem; padding: 4px;
+}
+.btnFull { width: 100%; }
+.btnMarginTop { width: 100%; margin-top: 10px; }
+
+.forgotWrap { text-align: center; margin-top: 12px; }
+.forgotLink {
+  color: var(--text-muted); font-size: 0.85rem; text-decoration: none;
+  transition: color .2s;
+}
+.forgotLink:hover { color: var(--gold); }
+
 @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }

@@ -46,13 +46,9 @@ export default function ResetPassword() {
         </div>
       </div>
       <div className={styles.loginRight}>
-        <div style={{ position: 'absolute', top: 20, right: 24 }}>
-          <button aria-label="Alternar Tema" onClick={toggleTheme} style={{
-            background: 'var(--bg-raised)', border: '1px solid var(--border-color)', borderRadius: 6,
-            width: 36, height: 36, display: 'flex', alignItems: 'center', justifyContent: 'center',
-            color: 'var(--text-secondary)', cursor: 'pointer', fontSize: '1rem'
-          }}>
-            <i className={`fa-solid ${theme === 'dark' ? 'fa-sun' : 'fa-moon'}`}></i>
+        <div className={styles.themeWrap}>
+          <button aria-label="Alternar Tema" onClick={toggleTheme} className={styles.themeBtn}>
+            <i className={`fa-solid ${theme === 'dark' ? 'fa-lightbulb' : 'fa-moon'}`}></i>
           </button>
         </div>
 
@@ -61,14 +57,14 @@ export default function ResetPassword() {
         {!token ? (
           <>
             <p className={styles.loginSub}>Link de recuperação inválido ou ausente.</p>
-            <button className={`${sharedStyles.btn} ${sharedStyles.btnGold}`} style={{ width: '100%' }} onClick={() => navigate('/login')}>
+            <button className={`${sharedStyles.btn} ${sharedStyles.btnGold} ${sharedStyles.btnFull}`} onClick={() => navigate('/login')}>
               Voltar ao Login
             </button>
           </>
         ) : done ? (
           <>
             <p className={styles.loginSub}>Sua senha foi redefinida com sucesso.</p>
-            <button className={`${sharedStyles.btn} ${sharedStyles.btnGold}`} style={{ width: '100%' }} onClick={() => navigate('/login')}>
+            <button className={`${sharedStyles.btn} ${sharedStyles.btnGold} ${sharedStyles.btnFull}`} onClick={() => navigate('/login')}>
               Ir para o Login
             </button>
           </>
@@ -86,7 +82,7 @@ export default function ResetPassword() {
                 <input type="password" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)}
                   placeholder="Repita a senha" required minLength={6} />
               </div>
-              <button type="submit" className={`${sharedStyles.btn} ${sharedStyles.btnGold}`} style={{ width: '100%' }} disabled={loading}>
+              <button type="submit" className={`${sharedStyles.btn} ${sharedStyles.btnGold} ${sharedStyles.btnFull}`} disabled={loading}>
                 {loading ? <i className="fa-solid fa-spinner fa-spin"></i> : null}
                 Redefinir Senha
               </button>
